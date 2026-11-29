@@ -27,12 +27,23 @@ def generate_launch_description():
         DeclareLaunchArgument('use_sim_time',default_value=use_sim_time,description='Use simulation (Gazebo) clock if true'),
         DeclareLaunchArgument('map',default_value=map_yaml_path,description='Full path to map file to load'),
         DeclareLaunchArgument('params_file',default_value=nav2_param_path,description='Full path to param file to load'),
+        DeclareLaunchArgument('use_camera', default_value='true',
+                             description='Start the DaBai color camera for the RViz Camera display'),
         DeclareLaunchArgument('use_telemetry', default_value='true',
                              description='Show read-only speed and chassis telemetry'),
         DeclareLaunchArgument('telemetry_params_file', default_value=os.path.join(
             telemetry_dir, 'config', 'telemetry.yaml')),
         DeclareLaunchArgument('rviz_config', default_value=rviz_config_dir,
-                             description='RViz configuration, including the telemetry overlay'),
+                             description='RViz configuration with telemetry and camera views'),
+
+        GroupAction(
+            condition=IfCondition(LaunchConfiguration('use_camera')),
+            actions=[IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(os.path.join(
+                    limo_bringup_dir, 'launch', 'limo_camera.launch.py')),
+                launch_arguments={'use_sim_time': use_sim_time}.items(),
+            )],
+        ),
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([nav2_bringup_dir,'/launch','/bringup_launch.py']),
@@ -50,6 +61,7 @@ def generate_launch_description():
                 launch_arguments={
                     'use_sim_time': use_sim_time,
                     'params_file': LaunchConfiguration('telemetry_params_file'),
+                    'rviz': 'false',
                 }.items(),
             )],
         ),

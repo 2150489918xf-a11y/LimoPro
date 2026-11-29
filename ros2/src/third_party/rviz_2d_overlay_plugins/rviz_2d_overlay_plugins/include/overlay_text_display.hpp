@@ -37,9 +37,12 @@
 #define RVIZ_2D_OVERLAY_PLUGINS_OVERLAY_TEXT_DISPLAY_HPP
 
 #include "rviz_2d_overlay_msgs/msg/overlay_text.hpp"
+#include <QPointer>
 #ifndef Q_MOC_RUN
     #include <OgreColourValue.h>
     #include <OgreMaterial.h>
+    #include <OgreRenderTargetListener.h>
+    #include <rviz_rendering/render_window.hpp>
     #include <rviz_common/properties/bool_property.hpp>
     #include <rviz_common/properties/color_property.hpp>
     #include <rviz_common/properties/enum_property.hpp>
@@ -53,7 +56,8 @@
 #endif
 
 namespace rviz_2d_overlay_plugins {
-    class OverlayTextDisplay : public rviz_common::RosTopicDisplay<rviz_2d_overlay_msgs::msg::OverlayText> {
+    class OverlayTextDisplay : public rviz_common::RosTopicDisplay<rviz_2d_overlay_msgs::msg::OverlayText>,
+                               private Ogre::RenderTargetListener {
         Q_OBJECT
       public:
         OverlayTextDisplay();
@@ -130,6 +134,11 @@ namespace rviz_2d_overlay_plugins {
         void updateLineWidth();
 
       private:
+        void preViewportUpdate(const Ogre::RenderTargetViewportEvent &event) override;
+        void postViewportUpdate(const Ogre::RenderTargetViewportEvent &event) override;
+        QPointer<rviz_rendering::RenderWindow> main_render_window_;
+        bool overlay_requested_ = false;
+        rviz_common::properties::BoolProperty *main_view_only_property_;
         void processMessage(rviz_2d_overlay_msgs::msg::OverlayText::ConstSharedPtr msg) override;
     };
 } // namespace rviz_2d_overlay_plugins

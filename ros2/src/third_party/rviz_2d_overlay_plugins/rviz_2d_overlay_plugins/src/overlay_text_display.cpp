@@ -47,6 +47,9 @@
 #include <boost/format.hpp>
 #include <regex>
 #include <rviz_common/logging.hpp>
+#include <rviz_common/display_context.hpp>
+#include <rviz_common/render_panel.hpp>
+#include <rviz_common/view_manager.hpp>
 #include <rviz_rendering/render_system.hpp>
 #include <sstream>
 
@@ -61,6 +64,9 @@ namespace rviz_2d_overlay_plugins {
         text_(""),
         font_(""),
         require_update_texture_(false) {
+        main_view_only_property_ = new rviz_common::properties::BoolProperty(
+                "Main View Only", true,
+                "Keep text in the main map view without covering Camera display images.", this);
         overtake_position_properties_property_ = new rviz_common::properties::BoolProperty(
                 "Overtake Position Properties", false,
                 "overtake position properties specified by message such as left, top and font", this,
@@ -129,11 +135,14 @@ namespace rviz_2d_overlay_plugins {
     }
 
     OverlayTextDisplay::~OverlayTextDisplay() {
+        if (main_render_window_) {
+            rviz_rendering::RenderWindowOgreAdapter::removeListener(main_render_window_, this);
+        }
         onDisable();
     }
 
     void OverlayTextDisplay::onEnable() {
-        if (overlay_) {
+        if (overlay_ && overlay_requested_ && !main_view_only_property_->getBool()) {
             overlay_->show();
         }
         subscribe();
@@ -150,6 +159,8 @@ namespace rviz_2d_overlay_plugins {
     void OverlayTextDisplay::onInitialize() {
         RTDClass::onInitialize();
         rviz_rendering::RenderSystem::get()->prepareOverlays(scene_manager_);
+        main_render_window_ = context_->getViewManager()->getRenderPanel()->getRenderWindow();
+        rviz_rendering::RenderWindowOgreAdapter::addListener(main_render_window_, this);
 
         onEnable();
         updateTopic();
@@ -254,6 +265,7 @@ namespace rviz_2d_overlay_plugins {
 
     void OverlayTextDisplay::reset() {
         RTDClass::reset();
+        overlay_requested_ = false;
 
         if (overlay_) {
             overlay_->hide();
@@ -269,13 +281,19 @@ namespace rviz_2d_overlay_plugins {
             std::stringstream ss;
             ss << "OverlayTextDisplayObject" << count++;
             overlay_.reset(new rviz_2d_overlay_plugins::OverlayObject(ss.str()));
-            overlay_->show();
+            overlay_->hide();
         }
         if (overlay_) {
             if (msg->action == rviz_2d_overlay_msgs::msg::OverlayText::DELETE) {
+                overlay_requested_ = false;
                 overlay_->hide();
             } else if (msg->action == rviz_2d_overlay_msgs::msg::OverlayText::ADD) {
-                overlay_->show();
+                overlay_requested_ = true;
+                if (main_view_only_property_->getBool()) {
+                    overlay_->hide();
+                } else {
+                    overlay_->show();
+                }
             }
         }
 
@@ -305,6 +323,18 @@ namespace rviz_2d_overlay_plugins {
             overlay_->setPosition(horizontal_dist_, vertical_dist_, horizontal_alignment_, vertical_alignment_);
         }
         require_update_texture_ = true;
+    }
+
+    void OverlayTextDisplay::preViewportUpdate(const Ogre::RenderTargetViewportEvent &) {
+        if (overlay_ && isEnabled() && overlay_requested_) {
+            overlay_->show();
+        }
+    }
+
+    void OverlayTextDisplay::postViewportUpdate(const Ogre::RenderTargetViewportEvent &) {
+        if (overlay_ && main_view_only_property_->getBool()) {
+            overlay_->hide();
+        }
     }
 
     void OverlayTextDisplay::updateOvertakePositionProperties() {

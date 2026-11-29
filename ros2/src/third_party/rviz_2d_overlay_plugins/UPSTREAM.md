@@ -18,3 +18,8 @@ It remains a third-party display plugin; LIMO-specific telemetry belongs in
   `std::setprecision`; GCC 9 / Foxy does not supply it through the other headers.
   No plugin behavior or message schema changes.
 - Remove trailing whitespace in `pie_chart_display.cpp` and its header.
+- `OverlayTextDisplay`: add `Main View Only` (default true). A main-render-window
+  viewport listener shows the HUD only while that viewport renders, then hides it
+  before Camera panels render. This avoids duplicating the large telemetry HUD
+  over small camera images; Ogre overlays do not honor RViz display visibility
+  masks. Set the property false to restore the upstream multi-view behavior.

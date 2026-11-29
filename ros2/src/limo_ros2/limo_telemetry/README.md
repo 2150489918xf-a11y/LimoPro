@@ -68,7 +68,7 @@ ros2 launch limo_telemetry telemetry.launch.py rviz:=true
 
 ### 随导航自动启动
 
-更新后的导航入口默认启动转换节点，并加载附带 TextOverlay 的导航视图：
+更新后的导航入口默认启动转换节点和彩色相机，并加载附带 TextOverlay 和 Camera 的导航视图：
 
 ```bash
 ros2 launch limo_bringup limo_nav2.launch.py \
@@ -76,8 +76,15 @@ ros2 launch limo_bringup limo_nav2.launch.py \
   use_sim_time:=false
 ```
 
-默认导航视图基于车上的 Nav2 默认布局，新增加一个 TextOverlay。它不覆盖此前在其他 RViz 窗口
-中尚未保存的相机面板、视角或布局。已有自定义 RViz 文件可继续使用：
+Camera 使用 `/camera/color/image_raw`，QoS 为 Best Effort / Volatile，并根据相机内参和 TF
+渲染相机视角下的地图、路径等内容。图像为 640×480、10 FPS；深度、红外和点云保持关闭。
+
+如果相机已经单独启动，导航时使用 `use_camera:=false` 复用已有相机，避免两个驱动同时打开
+相机设备。Camera 显示仍会订阅已有图像。正常从零启动时保留默认值，不再手动启动相机。
+`use_camera` 与 `use_telemetry` 独立，关闭文字显示节点不会关闭相机启动动作。
+
+默认导航视图基于车上的 Nav2 默认布局，新增 TextOverlay 和 Camera。它不覆盖此前在其他
+RViz 窗口中尚未保存的视角或布局。已有自定义 RViz 文件可继续使用：
 
 ```bash
 ros2 launch limo_bringup limo_nav2.launch.py \
@@ -85,9 +92,15 @@ ros2 launch limo_bringup limo_nav2.launch.py \
   rviz_config:=/绝对路径/自己的导航.rviz
 ```
 
-自行在该文件中添加并保存 TextOverlay。若转换节点已单独运行，可在导航命令中加
+自行在该文件中添加并保存 TextOverlay 和 Camera。若转换节点已单独运行，可在导航命令中加
 `use_telemetry:=false`，避免重复发布显示消息。建图时也可单独启动此转换节点并在建图 RViz
 中添加 TextOverlay，不需要修改建图算法。
+
+Camera 画面里的叠加内容可在 `Camera → Visibility` 中选择；地图、代价地图、路径等显示项的
+Alpha 决定相应图形透明度。`Image Rendering` 默认 background，图像作为背景、空间图形绘制
+在前方。此改动仅针对导航入口，`limo_telemetry/telemetry.launch.py` 的独立用法保持不变。
+运行状态 TextOverlay 的 `Main View Only` 默认为 true，只显示在主地图窗口，避免文字覆盖
+小尺寸 Camera 图像；此项是仓库记录的本地兼容补丁。
 
 ### 调整显示与换设备
 
@@ -137,3 +150,13 @@ python3 -m unittest discover -s src/limo_ros2/limo_telemetry/test -v
   错误码 0x0000。中文、单位及说明文字完整显示；缺少近期指令时正确显示“无近期指令”。
 - 验证后停止临时显示节点与 RViz 窗口，底盘、导航和原有 RViz 会话保持运行。
 - `limo_nav2.launch.py --show-args` 已确认新的启动参数可解析。未为验证界面而重启导航或下发目标。
+
+同日导航相机集成验证：
+
+- 导航入口默认 `use_camera=true`；解析启动动作确认默认包含一次相机启动，设置 false 后不包含。
+- 导航 RViz 配置只有一个 Camera 显示，订阅图像的 Reliability 为 Best Effort。
+- 实车启动相机并短时预览，确认图像与 CameraInfo 持续接收、相机发布者只有一个。
+- 发现上游 Ogre 文字叠加会覆盖 Camera 子视图后，增加 `Main View Only` 属性并完成 Foxy 构建。
+  截图确认主窗口状态文字保留，Camera 图像不再被文字遮挡。
+- 最后一次图像渲染检查时导航未运行，使用仅供验证的临时 `odom` 配置；正式导航配置保持 `map`。
+  临时相机、文字节点和 RViz 均正常退出；没有启动第二套导航或发送运动指令。
