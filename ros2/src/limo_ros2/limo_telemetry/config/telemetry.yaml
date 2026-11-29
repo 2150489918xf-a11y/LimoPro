@@ -1,0 +1,31 @@
+telemetry_overlay:
+  ros__parameters:
+    odom_topic: /odom
+    cmd_vel_topic: /cmd_vel
+    status_topic: /limo_status
+    overlay_topic: /limo/telemetry_overlay
+    refresh_hz: 5.0
+    odom_timeout: 1.0
+    command_timeout: 1.0
+    status_timeout: 2.0
+    # Filtered dv_x/dt from odometry, not raw IMU acceleration.
+    acceleration_tau: 0.3
+    acceleration_max_gap: 0.5
+    title: LIMO 运行状态
+    rows:
+      - feedback_speed
+      - command_speed
+      - feedback_yaw_rate
+      - command_yaw_rate
+      - acceleration
+      - battery_voltage
+      - error_code
+    overlay_width: 370
+    overlay_height: 330
+    horizontal_distance: 16
+    vertical_distance: 16
+    horizontal_alignment: right
+    vertical_alignment: top
+    text_size: 14.0
+    font: DejaVu Sans
+    background_alpha: 0.88

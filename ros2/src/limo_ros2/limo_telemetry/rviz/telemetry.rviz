@@ -1,0 +1,39 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Value: true
+      Plane Cell Count: 10
+      Cell Size: 1
+      Reference Frame: <Fixed Frame>
+      Color: 100; 110; 120
+    - Class: rviz_2d_overlay_plugins/TextOverlay
+      Name: LIMO Telemetry
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /limo/telemetry_overlay
+        Depth: 1
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Overtake Position Properties: false
+      Overtake FG Color Properties: false
+      Overtake BG Color Properties: false
+  Enabled: true
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 48; 48; 48
+    Frame Rate: 15
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8
+Window Geometry:
+  Width: 1000
+  Height: 700

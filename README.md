@@ -20,6 +20,13 @@ LimoPro/
 
 首次入库不切换小车当前运行的工作区。源码的既有版权和许可保留在对应文件、包和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 中。
 
+## RViz 运行数据显示
+
+新增 [limo_telemetry](ros2/src/limo_ros2/limo_telemetry/README.md)：使用社区 TextOverlay 在 RViz
+右上角显示反馈/指令速度、角速度、前向加减速率、电池电压和错误码，并提示数据过期。
+导航入口默认加载，已有导航会话也可单独启动显示节点。第三方插件按固定版本随仓库保存，
+在 ROS 2 Foxy 实车完成构建、消息集成和 RViz 渲染验证。
+
 ## 项目目标
 
 以松灵 LIMO Pro 为实验平台，先熟悉小车的软硬件、开发环境和基础操作，再实现自主导航和网页控制，最终在实际场地跑通一套可重复执行的巡检流程。
