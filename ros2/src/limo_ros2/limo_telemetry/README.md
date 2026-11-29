@@ -97,8 +97,9 @@ ros2 launch limo_bringup limo_nav2.launch.py \
 中添加 TextOverlay，不需要修改建图算法。
 
 Camera 画面里的叠加内容可在 `Camera → Visibility` 中选择；地图、代价地图、路径等显示项的
-Alpha 决定相应图形透明度。`Image Rendering` 默认 background，图像作为背景、空间图形绘制
-在前方。此改动仅针对导航入口，`limo_telemetry/telemetry.launch.py` 的独立用法保持不变。
+Alpha 决定相应图形透明度。`Image Rendering` 默认 `background and overlay`，图像同时作为背景
+和前景叠加，`Overlay Alpha` 默认为 0.5，用于调节前景图像与空间图形的混合程度。此改动仅针对
+导航入口，`limo_telemetry/telemetry.launch.py` 的独立用法保持不变。
 运行状态 TextOverlay 的 `Main View Only` 默认为 true，只显示在主地图窗口，避免文字覆盖
 小尺寸 Camera 图像；此项是仓库记录的本地兼容补丁。
 
