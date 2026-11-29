@@ -1,0 +1,59 @@
+/scan:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/imu:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/odom:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/odom/raw:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 10
+/tf:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 100
+/tf_static:
+  reliability: reliable
+  durability: transient_local
+  history: keep_all
+/map:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/local_costmap/costmap:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/global_costmap/costmap:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/limo/recording/camera/compressed:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 5
+/camera/color/camera_info:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 5
+/rosout:
+  reliability: best_effort
+  durability: volatile
+  history: keep_last
+  depth: 100

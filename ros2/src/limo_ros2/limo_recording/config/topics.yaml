@@ -1,0 +1,49 @@
+# Application configuration, not a ROS parameter file.
+output_root: ~/limo_records
+min_free_gib: 3.0
+max_bag_size_bytes: 1073741824
+stop_timeout_sec: 30.0
+camera:
+  enabled: true
+  input: /camera/color/image_raw
+  output: /limo/recording/camera/compressed
+  fps: 5.0
+  jpeg_quality: 80
+required_topics: [/scan, /odom, /cmd_vel]
+topics:
+  - /scan
+  - /imu
+  - /odom
+  - /odom/raw
+  - /cmd_vel
+  - /limo_status
+  - /tf
+  - /tf_static
+  - /amcl_pose
+  - /initialpose
+  - /goal_pose
+  - /plan
+  - /local_plan
+  - /map
+  - /local_costmap/costmap
+  - /local_costmap/costmap_updates
+  - /local_costmap/published_footprint
+  - /global_costmap/costmap
+  - /global_costmap/costmap_updates
+  - /global_costmap/published_footprint
+  - /navigate_to_pose/_action/status
+  - /navigate_to_pose/_action/feedback
+  - /camera/color/camera_info
+  - /rosout
+  - /parameter_events
+snapshot_nodes:
+  - /controller_server
+  - /local_costmap/local_costmap
+  - /global_costmap/global_costmap
+  - /planner_server
+  - /bt_navigator
+  - /amcl
+  - /map_server
+  - /limo_base
+  - /local_ekf
+  - /camera/ob_camera_node
