@@ -3,6 +3,7 @@
 import argparse
 import codecs
 from collections import deque
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ import sys
 import time
 
 from .recorder import Recorder, load_config
+from .shutdown import ShutdownWatchdog
 
 
 MENU = '''
@@ -185,14 +187,24 @@ def main():
         print('采集错误：' + str(exc), file=sys.stderr, flush=True)
         exit_code = 1
     finally:
+        files_closed = False
         try:
             if recorder:
-                if recorder.active:
-                    print('\n正在保存当前记录后退出…', flush=True)
-                    show_result(recorder.finish(reason='operator_exit'))
-                recorder.close()
+                try:
+                    if recorder.active:
+                        print('\n正在保存当前记录后退出…', flush=True)
+                        show_result(recorder.finish(reason='operator_exit'))
+                finally:
+                    recorder.close()
+            files_closed = True
         finally:
-            observer.close()
-            if rclpy.ok():
-                rclpy.shutdown()
+            # Never impose the DDS deadline on bag finalization or snapshots.
+            # A helper process can still terminate us if native teardown holds
+            # the GIL, unlike a Python timer or another SIGINT handler.
+            if files_closed:
+                print('录制已停止，正在释放 ROS/DDS 资源（最多 10 秒）…', flush=True)
+            with ShutdownWatchdog() if files_closed else nullcontext():
+                observer.close()
+                if rclpy.ok():
+                    rclpy.shutdown()
     return exit_code
