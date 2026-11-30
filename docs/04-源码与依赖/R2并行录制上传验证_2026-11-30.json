@@ -1,0 +1,340 @@
+{
+  "started_at": "2026-11-30T16:38:18.696305+08:00",
+  "prefix": "validation/20261130/concurrent-8b080b90f069422187e00fd323a79b6c/",
+  "isolation": {
+    "domain": 77,
+    "loopback_only": true,
+    "real_nav_running": false
+  },
+  "phases": {
+    "record-only": {
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-only/records/saved/2026-11-30_16-38-20_record-only_fc731795",
+      "state": "saved",
+      "clean_shutdown": true,
+      "files": [
+        "bag_0.db3",
+        "bag_1.db3"
+      ],
+      "sizes": [
+        33853440,
+        6918144
+      ],
+      "counts": {
+        "/rosout": 103,
+        "/parameter_events": 1,
+        "/goal_pose": 0,
+        "/local_costmap/costmap": 132,
+        "/limo_status": 146,
+        "/global_costmap/published_footprint": 73,
+        "/local_plan": 415,
+        "/limo/recording/camera/compressed": 280,
+        "/local_costmap/costmap_updates": 0,
+        "/imu": 7314,
+        "/local_costmap/published_footprint": 731,
+        "/tf_static": 4,
+        "/tf": 4393,
+        "/scan": 735,
+        "/plan": 43,
+        "/navigate_to_pose/_action/status": 10,
+        "/navigate_to_pose/_action/feedback": 5426,
+        "/map": 1,
+        "/initialpose": 0,
+        "/amcl_pose": 212,
+        "/odom": 3658,
+        "/cmd_vel": 430,
+        "/global_costmap/costmap": 50,
+        "/global_costmap/costmap_updates": 0,
+        "/camera/color/camera_info": 730,
+        "/odom/raw": 3657
+      },
+      "gaps": {
+        "/limo/recording/camera/compressed": {
+          "count": 280,
+          "max_gap_sec": 0.595584603,
+          "p95_gap_sec": 0.30730178449999995
+        },
+        "/scan": {
+          "count": 735,
+          "max_gap_sec": 0.110921089,
+          "p95_gap_sec": 0.10381151045
+        },
+        "/odom": {
+          "count": 3658,
+          "max_gap_sec": 0.043580203,
+          "p95_gap_sec": 0.0229543236
+        }
+      },
+      "camera_decode_failures": 0,
+      "camera_missing_inside_source_span": 0,
+      "camera_duplicate_messages": 0,
+      "bag_valid": true,
+      "warnings": [],
+      "source_sequence_checks": {
+        "/scan": {
+          "recorded": 735,
+          "source_first": 0,
+          "source_last": 734,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/odom": {
+          "recorded": 3658,
+          "source_first": 0,
+          "source_last": 3657,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/imu": {
+          "recorded": 7314,
+          "source_first": 0,
+          "source_last": 7313,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/limo/recording/camera/compressed": {
+          "recorded": 280,
+          "source_first": 0,
+          "source_last": 279,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        }
+      }
+    },
+    "record-and-upload": {
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-and-upload/records/saved/2026-11-30_16-39-40_record-and-upload_0aaed13e",
+      "state": "saved",
+      "clean_shutdown": true,
+      "files": [
+        "bag_0.db3",
+        "bag_1.db3",
+        "bag_2.db3"
+      ],
+      "sizes": [
+        33906688,
+        34107392,
+        12128256
+      ],
+      "counts": {
+        "/rosout": 213,
+        "/parameter_events": 1,
+        "/local_costmap/costmap": 266,
+        "/limo_status": 296,
+        "/global_costmap/published_footprint": 148,
+        "/local_plan": 816,
+        "/limo/recording/camera/compressed": 565,
+        "/local_costmap/costmap_updates": 0,
+        "/imu": 14798,
+        "/local_costmap/published_footprint": 1480,
+        "/global_costmap/costmap_updates": 0,
+        "/camera/color/camera_info": 1479,
+        "/odom/raw": 7400,
+        "/tf_static": 4,
+        "/tf": 8890,
+        "/scan": 1487,
+        "/plan": 83,
+        "/navigate_to_pose/_action/status": 16,
+        "/navigate_to_pose/_action/feedback": 11833,
+        "/map": 1,
+        "/initialpose": 0,
+        "/amcl_pose": 485,
+        "/odom": 7403,
+        "/cmd_vel": 894,
+        "/goal_pose": 0,
+        "/global_costmap/costmap": 98
+      },
+      "gaps": {
+        "/limo/recording/camera/compressed": {
+          "count": 565,
+          "max_gap_sec": 0.595602372,
+          "p95_gap_sec": 0.30892898075
+        },
+        "/scan": {
+          "count": 1487,
+          "max_gap_sec": 0.11570646,
+          "p95_gap_sec": 0.1047365015
+        },
+        "/odom": {
+          "count": 7403,
+          "max_gap_sec": 0.045964777,
+          "p95_gap_sec": 0.023159213499999998
+        }
+      },
+      "camera_decode_failures": 0,
+      "camera_missing_inside_source_span": 0,
+      "camera_duplicate_messages": 0,
+      "bag_valid": true,
+      "warnings": [],
+      "source_sequence_checks": {
+        "/scan": {
+          "recorded": 1487,
+          "source_first": 0,
+          "source_last": 1486,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/odom": {
+          "recorded": 7403,
+          "source_first": 0,
+          "source_last": 7402,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/imu": {
+          "recorded": 14798,
+          "source_first": 0,
+          "source_last": 14797,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        },
+        "/limo/recording/camera/compressed": {
+          "recorded": 565,
+          "source_first": 0,
+          "source_last": 564,
+          "missing_inside_span": 0,
+          "duplicate_messages": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "worker_restart_checkpoint": [
+      {
+        "id": 1,
+        "state": "uploading",
+        "parts": "[{\"PartNumber\": 1, \"ETag\": \"\\\"97b5d803ef973666833071accb7e1da3\\\"\"}]",
+        "failures": 4
+      }
+    ],
+    "restarted": true,
+    "injected_failure_count": 4,
+    "resumed_with_completed_parts": true,
+    "uploaded_while_recording": true,
+    "cloud_verified_files": 4,
+    "discard": {
+      "tombstone_persisted": true,
+      "inflight_multipart_aborted": true,
+      "cloud_object_absent": true,
+      "restart_did_not_reupload": true,
+      "original_preserved": true
+    },
+    "original_bag_unchanged": true,
+    "queue_drain_after_recorder_exit_sec": 36.240386724472046,
+    "upload_active_cpu": {
+      "samples": 88,
+      "mean_percent": 9.686434943323379,
+      "max_percent": 21.739130434782606
+    },
+    "upload_failed_attempts": 6,
+    "other_failure_count": 2
+  },
+  "limitations": [
+    "Navigation and physical camera were not running. Replay used ROS_DOMAIN_ID=77 on loopback only; no motor commands were sent to domain 2.",
+    "Previously compressed camera frames were replayed. No raw-camera acquisition or JPEG encoding overhead was included.",
+    "Record-only phase was 75 seconds, concurrent phase was 150 seconds. CPU summaries are observations, not a controlled estimate of production navigation overhead.",
+    "Temporary validation queue and worker are not installed as a production uploader or integrated with the recording CLI save/discard controls.",
+    "Failures were injected into the test worker proxy configuration only. Wi-Fi disconnection, gateway changes, vehicle reboot, hard power loss, and full disk were not tested.",
+    "Cloud download hashes were verified for three SQLite volumes and one supporting-files tar. Per-volume local SQLite integrity and all camera frames were also checked."
+  ],
+  "queue_jobs": [
+    {
+      "id": 1,
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-and-upload/records/pending/2026-11-30_16-39-40_record-and-upload_0aaed13e/bag/bag_0.db3",
+      "object_key": "validation/20261130/concurrent-8b080b90f069422187e00fd323a79b6c/saved/bag/bag_0.db3",
+      "bytes": 33906688,
+      "sha256": "2d8bea035e844128ce8fb64ff6a18497f9c2c55e45ab72553517b9a8681eb6b6",
+      "state": "uploaded",
+      "upload_id": "ABuLcfYNhxAVcdBWH7sPXrOLDAQLWtrvPyd2My55xWWYV2SVlxRaxWrg2O6HN8-d0J-LocVJn03xpfnf_RcsTLlecYDA27gVZcsywxkxSDOK_bhWQahXW524Q7O892GEIc0jsT--booDkYOz0nh7bOPHzA3uRY6VhrHcguLgH1UC2CAKbSSWfKG87EARq9dw2eiyBf1MGfZBLNx3tHctsVpqC8bQDIzO3lKlvfIwMriptPLoPU7v0LBzbcjTiNZ-FeiWNdLaIaCYjFQTChk7jEqFDHrP-JK-Gmc9q3s-AKd3QcAnx40eCKJvBC9Jh9ed5ssWFHbYq13_jbyiNMNTHMA",
+      "parts": "[{\"PartNumber\": 1, \"ETag\": \"\\\"97b5d803ef973666833071accb7e1da3\\\"\"}, {\"PartNumber\": 2, \"ETag\": \"\\\"fba958b3380fdf8a1cff321868f9eff5\\\"\"}, {\"PartNumber\": 3, \"ETag\": \"\\\"2be6ecc970678b6eb88375df6e759fce\\\"\"}, {\"PartNumber\": 4, \"ETag\": \"\\\"c2645c617d5d513f5a88f9fc83145525\\\"\"}, {\"PartNumber\": 5, \"ETag\": \"\\\"de5d4777f4fda7829fa483b5bb2e8333\\\"\"}]",
+      "failures": 6,
+      "queued": 1796028044.403132,
+      "finished": 1796028105.6915452
+    },
+    {
+      "id": 2,
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-and-upload/records/pending/2026-11-30_16-39-40_record-and-upload_0aaed13e/bag/bag_1.db3",
+      "object_key": "validation/20261130/concurrent-8b080b90f069422187e00fd323a79b6c/saved/bag/bag_1.db3",
+      "bytes": 34107392,
+      "sha256": "1ffc9b2b946abe6958b0ed625ee546efd225b849e02c7a2946070760efa4be3f",
+      "state": "uploaded",
+      "upload_id": "AHWAeQZZxIPP9IgJ1kHXQkAhygwadM0JxLIDe1rjhL_1bLrqD4i8Su9mAhSixqPewZuONl_FzRl-dbEnbH_HEHd0eQ39ZnjW9i-JOfzO1j87PV-xZNfb6qW8YRFPu5yXhyGbkSQJX7_c7rhTsTWulyFlU7NpzhW7rWV_lCtyTdpwLqeTnHYb4stwXgHGZSV-JttYTWkv42IMnav1tvEvOy5vu6R7t5XIr7cT9uUiQRGK2PBcdT0_k8k-4-sVnEV8rOuTCDBU-CJYpuWLeeXJ6XVSgUVudhh6pFwyFsca_o4CtaiVYTLLBQImDUBXMpz440nZV_9DVI6aiPiwXcdREkE",
+      "parts": "[{\"PartNumber\": 1, \"ETag\": \"\\\"e3b0bcce01da6ff94495c3c21ae30574\\\"\"}, {\"PartNumber\": 2, \"ETag\": \"\\\"51b84090ea053683c4deb9b577a907ef\\\"\"}, {\"PartNumber\": 3, \"ETag\": \"\\\"50ffdf531579743372d6ec266f08b114\\\"\"}, {\"PartNumber\": 4, \"ETag\": \"\\\"70c7d1f59d5252c9b219962f9eb308d8\\\"\"}, {\"PartNumber\": 5, \"ETag\": \"\\\"1fd419c95767e201d58cccc7bf13a3b2\\\"\"}]",
+      "failures": 0,
+      "queued": 1796028108.2446282,
+      "finished": 1796028157.3487566
+    },
+    {
+      "id": 3,
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-and-upload/records/saved/2026-11-30_16-39-40_record-and-upload_0aaed13e/bag/bag_2.db3",
+      "object_key": "validation/20261130/concurrent-8b080b90f069422187e00fd323a79b6c/saved/bag/bag_2.db3",
+      "bytes": 12128256,
+      "sha256": "992e1d73b9eb333eb4f004f2858d0106338dde9b2fe9a1bf39c5e0f91aeea16a",
+      "state": "uploaded",
+      "upload_id": "AMj3Aa0LxVsbRq_3huJBltAWwlDlZYYRzh2swCreFdA_Zil8lH7Hvs17fjyI1q-mBl1zXK59_usYionlfN0RFuO3sltH7B1gfWPp-2yLFiAUvQ8E4drDF-8hKqYEUho3Rbvk1vKX1KtJBjEYUaz-eAJjOVGFGmcBrsjO1S1Kn1uonJ12ba96UY-Zg6voa4_DX-Hez4bPgxT9A5jhJiKTlC0ppFlwM-ODVTj9J3AsCK65UWvyCIcAmajFd4ZCgvzB0GD_K9X6cWA_CjI9hyExSLb7I_Lm8PRr67C-E6wiTQB-kOZ6AcagYXIVVcbiWbyTSdvQRpsJQWAYgBpmX_uRJU4",
+      "parts": "[{\"PartNumber\": 1, \"ETag\": \"\\\"af1c06e9e34d1947958eb78ca5f4f325\\\"\"}, {\"PartNumber\": 2, \"ETag\": \"\\\"7630884165e7a8be1fe604dceff148ac\\\"\"}]",
+      "failures": 0,
+      "queued": 1796028133.0178902,
+      "finished": 1796028167.5325048
+    },
+    {
+      "id": 4,
+      "path": "/home/agilex/limo_records_validation/cloud-20261130/record-and-upload/session-support.tar",
+      "object_key": "validation/20261130/concurrent-8b080b90f069422187e00fd323a79b6c/saved/session-support.tar",
+      "bytes": 174080,
+      "sha256": "587a42b4ed020caf67bd244e65443bcd6eee359ba21f44ef5e81f353a1de6532",
+      "state": "uploaded",
+      "upload_id": "AKTz7L62waZ16v38JZpwlPALj0VJuaeRk7oQFbF955HBmYNid9gwMFTbxIdVphq5mzHi6CmP1sTMtyHvJnPFZ0WtAEGleWOHbpcZSiHgk5F_fHt5OYJx6TSgB5GNB9POs6fpBRlyPfIPOgNqIHqPuVY7Lk8yC3ze7ITKY5AiDKKgNW0vTRDVDGLZ69SDTB9GT5LGx3a0c0KWKutRNomnag3GWNwACPZfOFxEW4xMyfRHhCuIOvZD38UBJxhbwllMHBtCs9I2hHCnY3cCSy2YVvy0_ySiEJ0eROcdJBwCSSPb84YGT67m6O9aAO-YXcjOrttwWqckQguPWHn2t3ipFUk",
+      "parts": "[{\"PartNumber\": 1, \"ETag\": \"\\\"e9fbe34c537dc95424ae010acd884026\\\"\"}]",
+      "failures": 0,
+      "queued": 1796028133.03096,
+      "finished": 1796028169.1907744
+    }
+  ],
+  "status": "passed",
+  "resources": {
+    "cloud-verify": {
+      "samples": 66,
+      "cpu_mean_percent": 4.989734048292684,
+      "cpu_max_percent": 22.804054054054056,
+      "memory_mean_MiB": 2248.896247632576,
+      "first_70s_cpu_mean_percent": 4.989734048292684
+    },
+    "idle": {
+      "samples": 2,
+      "cpu_mean_percent": 13.954029406290715,
+      "cpu_max_percent": 20.370370370370374,
+      "memory_mean_MiB": 2258.09765625,
+      "first_70s_cpu_mean_percent": 13.954029406290715
+    },
+    "record-and-upload": {
+      "samples": 193,
+      "cpu_mean_percent": 8.579242588594667,
+      "cpu_max_percent": 27.104377104377107,
+      "memory_mean_MiB": 2340.562823834197,
+      "first_70s_cpu_mean_percent": 9.378397844188498
+    },
+    "record-only": {
+      "samples": 80,
+      "cpu_mean_percent": 9.60378971602659,
+      "cpu_max_percent": 26.13827993254637,
+      "memory_mean_MiB": 2288.165673828125,
+      "first_70s_cpu_mean_percent": 8.818219386721927
+    }
+  },
+  "cleanup": {
+    "deleted_objects": 4,
+    "aborted_uploads": 0,
+    "prefix_empty": true
+  },
+  "finished_at": "2026-11-30T16:44:04.128378+08:00",
+  "test_harness": {
+    "kind": "temporary validation, not a production uploader",
+    "source_files": {
+      "limo_cloud_trial.py": {
+        "sha256": "15706f7a0e1627358944d1cef973699b9e6df88e57ffe83a229e456849a93eed"
+      },
+      "limo_cloud_trial_worker.py": {
+        "sha256": "81a098244c08bb41d053eca98efd94d960fe9d7d889abe07cb4bf64d72c74c3d"
+      }
+    }
+  }
+}
