@@ -121,7 +121,8 @@ def main():
                 result = recorder.finish(discard=args.discard and not stopping,
                                          reason='signal' if stopping else 'duration')
                 show_result(result)
-                exit_code = int(result.get('state', 'saved') != 'saved')
+                exit_code = int(result.get('state', 'saved') != 'saved' or
+                                result.get('validation_status') in ['fail', 'error'])
         else:
             print(MENU, flush=True)
             print('命令 > ', end='', flush=True)

@@ -10,9 +10,9 @@ from limo_recording.recorder import SessionStore, copy_map, inspect_bag, load_co
 def make_bag(path):
     path.mkdir()
     with sqlite3.connect(str(path / 'test_0.db3')) as db:
-        db.execute('CREATE TABLE topics (id INTEGER PRIMARY KEY, name TEXT)')
+        db.execute('CREATE TABLE topics (id INTEGER PRIMARY KEY, name TEXT, type TEXT)')
         db.execute('CREATE TABLE messages (id INTEGER PRIMARY KEY, topic_id INTEGER)')
-        db.execute("INSERT INTO topics VALUES (1, '/scan')")
+        db.execute("INSERT INTO topics VALUES (1, '/scan', 'sensor_msgs/msg/LaserScan')")
         db.execute('INSERT INTO messages VALUES (1, 1)')
     write_yaml(path / 'metadata.yaml', {'rosbag2_bagfile_information': {
         'relative_file_paths': ['test_0.db3']}})

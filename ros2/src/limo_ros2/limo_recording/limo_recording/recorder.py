@@ -9,13 +9,15 @@ from pathlib import Path
 import re
 import shutil
 import signal
-import sqlite3
 import subprocess
 import sys
 import time
 import uuid
 
 import yaml
+
+from .artifacts import environment, export_schemas, resolve_message, write_json, write_manifest
+from .validation import inspect_bag, validate_session
 
 
 def timestamp():
@@ -152,35 +154,6 @@ class Child:
                           requested and self.process.returncode == signal.SIGINT)
 
 
-def inspect_bag(folder):
-    """Use SQLite directly: Foxy need not provide rosbag2_py."""
-    folder = Path(folder)
-    report = {'valid': False, 'message_counts': {}, 'errors': []}
-    try:
-        metadata = yaml.safe_load((folder / 'metadata.yaml').read_text(encoding='utf-8'))
-        files = metadata['rosbag2_bagfile_information']['relative_file_paths']
-        if not files:
-            raise ValueError('bag 没有数据库分卷')
-        for name in files:
-            path = folder / name
-            if path.is_symlink() or path.resolve().parent != folder.resolve():
-                raise ValueError('无效的 bag 分卷路径')
-            with sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True) as db:
-                if db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
-                    raise ValueError('SQLite 完整性检查失败: ' + name)
-                rows = db.execute('SELECT topics.name, count(messages.id) FROM topics '
-                                  'LEFT JOIN messages ON messages.topic_id = topics.id '
-                                  'GROUP BY topics.id').fetchall()
-                for topic, count in rows:
-                    report['message_counts'][topic] = report['message_counts'].get(topic, 0) + count
-        if not sum(report['message_counts'].values()):
-            raise ValueError('没有录到任何消息')
-        report['valid'] = True
-    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, yaml.YAMLError) as exc:
-        report['errors'].append(str(exc))
-    return report
-
-
 class Recorder:
     def __init__(self, config, config_path, qos_path, observer):
         self.cfg = config
@@ -210,11 +183,19 @@ class Recorder:
         self.started = time.monotonic()
         self.meta['ros_environment'] = {k: os.environ.get(k, '') for k in
                                        ['ROS_DOMAIN_ID', 'RMW_IMPLEMENTATION', 'ROS_DISTRO']}
+        self.meta['profile'] = self.cfg.get('profile', 'legacy')
+        self.meta['environment'] = environment()
         self.meta['topics'] = list(self.cfg['topics'])
         if self.cfg['camera']['enabled']:
             self.meta['topics'].append(self.cfg['camera']['output'])
         try:
-            shutil.copy2(self.config_path, self.path / 'config/topics.yaml')
+            inputs = self.observer.discover_inputs()
+            self.meta['observation_inputs'] = inputs['sources']
+            self.meta['input_warnings'] = inputs['warnings']
+            self.meta['topics'] = list(dict.fromkeys(self.meta['topics'] + inputs['topics']))
+            shutil.copy2(self.config_path, self.path / 'config/source-topics.yaml')
+            effective = dict(self.cfg, topics=self.meta['topics'])
+            write_yaml(self.path / 'config/topics.yaml', effective)
             qos = yaml.safe_load(self.qos_path.read_text(encoding='utf-8'))
             # Custom camera topic names must retain sensor QoS, too.
             qos[self.cfg['camera']['output']] = {
@@ -230,8 +211,9 @@ class Recorder:
             args += ['--include-hidden-topics'] + list(dict.fromkeys(self.meta['topics']))
             self.bag = Child(args, self.path / 'logs/rosbag.log', env)
             if shutil.which('tegrastats'):
-                self.resources = Child(['tegrastats', '--interval', '1000'],
-                                       self.path / 'logs/tegrastats.log')
+                self.resources = Child([sys.executable, '-u', '-m', 'limo_recording.resources',
+                                        '--raw', str(self.path / 'logs/tegrastats.log')],
+                                       self.path / 'logs/tegrastats.jsonl')
             else:
                 self.meta['warnings'].append('tegrastats 不可用，未记录硬件资源状态')
             self.meta['snapshot_start'] = self.observer.snapshot(
@@ -313,16 +295,37 @@ class Recorder:
                 meta['ended_at'] = timestamp()
                 meta['duration_sec'] = round(time.monotonic() - self.started, 3)
                 meta['state'] = 'saved' if bag_clean and report['valid'] else 'incomplete'
-                for topic in self.cfg['required_topics'] + ['/map', '/tf_static']:
-                    if not report['message_counts'].get(topic):
-                        meta['warnings'].append('本次未录到消息: ' + topic)
-                if self.cfg['camera']['enabled'] and not report['message_counts'].get(
-                        self.cfg['camera']['output']):
-                    meta['warnings'].append('本次没有相机录像，请检查相机话题')
+                try:
+                    schemas = export_schemas(report['topic_types'].values(), resolve_message)
+                    write_json(path / 'config/ros2-schemas.json', schemas)
+                except Exception as exc:
+                    meta['warnings'].append('消息定义导出失败: ' + str(exc))
+                # Persist final context before read-only validation; state still
+                # describes file closure, validation_status describes data usability.
+                write_yaml(path / 'session.yaml', meta)
+                try:
+                    effective = dict(self.cfg, topics=meta['topics'])
+                    validation = validate_session(path, effective, structural=report)
+                    write_json(path / 'validation.json', validation)
+                    meta['validation_status'] = validation['status']
+                    meta['validation_file'] = 'validation.json'
+                    meta['warnings'] += [item['code'] + (': ' + item['topic'] if item['topic'] else '')
+                                         for item in validation['findings']]
+                except Exception as exc:
+                    meta['validation_status'] = 'error'
+                    meta['warnings'].append('数据检查未完成: ' + str(exc))
                 destination = self.store.save(path, meta)
+                manifest_error = None
+                try:
+                    write_manifest(destination)
+                except Exception as exc:
+                    manifest_error = str(exc)
                 result = {'discarded': False, 'directory': str(destination),
                           'state': meta['state'], 'warnings': meta['warnings'],
-                          'message_counts': report['message_counts']}
+                          'message_counts': report['message_counts'],
+                          'validation_status': meta['validation_status'],
+                          'manifest': 'manifest.json' if manifest_error is None else None,
+                          'manifest_error': manifest_error}
             self.last_result = result
             return result
         except BaseException as exc:

@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 
 setup(
     name='limo_recording',
-    version='0.1.0',
+    version='0.2.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/limo_recording']),
@@ -20,5 +20,6 @@ setup(
         'recorder = limo_recording.cli:main',
         'camera_preview = limo_recording.ros_support:preview_main',
         'export_camera = limo_recording.export_camera:main',
+        'validate_session = limo_recording.validation:main',
     ]},
 )

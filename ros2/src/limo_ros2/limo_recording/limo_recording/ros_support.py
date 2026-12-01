@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import threading
 import time
+import xml.etree.ElementTree as ET
 
 import rclpy
 from rcl_interfaces.msg import Log
@@ -14,10 +15,11 @@ from rcl_interfaces.srv import GetParameters, ListParameters
 from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy, ReliabilityPolicy
 from sensor_msgs.msg import CompressedImage, Image
 
 from .recorder import copy_map, timestamp, write_yaml
+from .artifacts import write_json
 
 
 class Observer(Node):
@@ -50,9 +52,12 @@ class Observer(Node):
             if topic in self.watchers or topic not in types:
                 continue
             try:
+                qos = (QoSProfile(depth=100, reliability=ReliabilityPolicy.RELIABLE,
+                                  durability=DurabilityPolicy.TRANSIENT_LOCAL)
+                       if topic in ['/map', '/tf_static'] else qos_profile_sensor_data)
                 self.watchers[topic] = self.create_subscription(
                     get_message(types[topic][0]), topic,
-                    lambda msg, name=topic: self.seen(name), qos_profile_sensor_data)
+                    lambda msg, name=topic: self.seen(name), qos)
             except (ImportError, ValueError, AttributeError):
                 pass
 
@@ -167,6 +172,15 @@ class Observer(Node):
         result = {'captured_at': timestamp(), 'nodes': {}, 'map': None}
         graph = [{'name': name, 'types': types} for name, types in self.get_topic_names_and_types()]
         write_yaml(destination / 'topics.yaml', graph)
+        publishers = {}
+        for topic in graph:
+            publishers[topic['name']] = [
+                {'node': endpoint.node_name, 'namespace': endpoint.node_namespace,
+                 'type': endpoint.topic_type,
+                 'reliability': int(endpoint.qos_profile.reliability),
+                 'durability': int(endpoint.qos_profile.durability)}
+                for endpoint in self.get_publishers_info_by_topic(topic['name'])]
+        write_json(destination / 'publishers.json', publishers)
         available = {('/' + ns.strip('/') + '/' + name).replace('//', '/')
                      for name, ns in self.get_node_names_and_namespaces()}
         all_params = {}
@@ -175,21 +189,18 @@ class Observer(Node):
                 result['nodes'][target] = {'error': 'node unavailable'}
                 continue
             try:
-                req = ListParameters.Request()
-                req.depth = 0
-                names = self.request(target + '/list_parameters', ListParameters, req).result.names
-                req = GetParameters.Request()
-                req.names = names
-                response = self.request(target + '/get_parameters', GetParameters, req)
-                values = {name: Parameter.from_parameter_msg(type(
-                    'Entry', (), {'name': name, 'value': value})()).value
-                    for name, value in zip(names, response.values)}
+                values = self.read_parameters(target)
                 all_params[target] = values
                 filename = target.strip('/').replace('/', '__') + '.yaml'
                 write_yaml(destination / filename, {target: {'ros__parameters': values}})
                 result['nodes'][target] = {'file': filename}
             except Exception as exc:
                 result['nodes'][target] = {'error': str(exc)}
+        description = all_params.get('/robot_state_publisher', {}).get('robot_description')
+        if description:
+            (destination / 'robot.urdf').write_text(description, encoding='utf-8')
+            result['robot_model'] = {'file': 'robot.urdf',
+                                     'resources': 'Mesh/texture resources are not bundled automatically'}
         map_path = all_params.get('/map_server', {}).get('yaml_filename')
         if map_path:
             try:
@@ -219,15 +230,74 @@ class Observer(Node):
                         hashes[str(source.relative_to(share))] = hashlib.sha256(
                             source.read_bytes()).hexdigest()
             result['installed_bringup_sha256'] = hashes
+            result['package_versions'] = {}
+            for package in ['limo_recording', 'limo_base', 'limo_msgs', 'rclpy',
+                            'rosbag2_transport', 'nav2_controller', 'nav2_msgs']:
+                try:
+                    package_share = Path(get_package_share_directory(package))
+                    result['package_versions'][package] = ET.parse(
+                        str(package_share / 'package.xml')).getroot().findtext('version')
+                except Exception as exc:
+                    result['package_versions'][package] = {'error': str(exc)}
             for parent in [share] + list(share.parents):
                 if (parent / '.git').exists():
                     result['git_commit'] = subprocess.check_output(
                         ['git', '-C', str(parent), 'rev-parse', 'HEAD'],
                         stderr=subprocess.DEVNULL, timeout=2).decode().strip()
+                    result['git_dirty'] = bool(subprocess.check_output(
+                        ['git', '-C', str(parent), 'status', '--porcelain'],
+                        stderr=subprocess.DEVNULL, timeout=2).strip())
                     break
         except Exception as exc:
             result['source_version_error'] = str(exc)
         write_yaml(destination / 'summary.yaml', result)
+        return result
+
+    def read_parameters(self, target):
+        req = ListParameters.Request()
+        req.depth = 0
+        names = self.request(target + '/list_parameters', ListParameters, req).result.names
+        req = GetParameters.Request()
+        req.names = names
+        response = self.request(target + '/get_parameters', GetParameters, req)
+        return {name: Parameter.from_parameter_msg(type(
+            'Entry', (), {'name': name, 'value': value})()).value
+            for name, value in zip(names, response.values)}
+
+    def discover_inputs(self):
+        """Inspect costmap inputs before launching the explicit bag whitelist.
+
+        Include configured observation topics even when no publisher is currently
+        present, so a source that starts mid-recording can still be discovered.
+        """
+        result = {'sources': [], 'topics': [], 'warnings': []}
+        for node in ['/local_costmap/local_costmap', '/global_costmap/global_costmap']:
+            try:
+                params = self.read_parameters(node)
+                for layer in params.get('plugins', []):
+                    if not params.get(layer + '.enabled', True):
+                        continue
+                    sources = params.get(layer + '.observation_sources', '')
+                    if isinstance(sources, str):
+                        sources = sources.split()
+                    for source in sources:
+                        prefix = layer + '.' + source + '.'
+                        topic = params.get(prefix + 'topic', '')
+                        if not topic:
+                            result['warnings'].append(node + '/' + prefix + 'topic missing')
+                            continue
+                        if not topic.startswith('/'):
+                            topic = node.rsplit('/', 1)[0] + '/' + topic
+                        available = bool(self.get_publishers_info_by_topic(topic))
+                        result['sources'].append({'node': node, 'layer': layer, 'source': source,
+                                                  'topic': topic, 'has_publisher': available,
+                                                  'data_type': params.get(prefix + 'data_type')})
+                        result['topics'].append(topic)
+                        if not available:
+                            result['warnings'].append('Configured observation input has no publisher: ' + topic)
+            except Exception as exc:
+                result['warnings'].append(node + ': ' + str(exc))
+        result['topics'] = sorted(set(result['topics']))
         return result
 
     def close(self):

@@ -1,4 +1,5 @@
 # Application configuration, not a ROS parameter file.
+profile: navigation_offline_v1
 output_root: ~/limo_records
 min_free_gib: 3.0
 max_bag_size_bytes: 1073741824
@@ -9,7 +10,18 @@ camera:
   output: /limo/recording/camera/compressed
   fps: 5.0
   jpeg_quality: 80
-required_topics: [/scan, /odom, /cmd_vel]
+required_topics: [/scan, /odom, /odom/raw, /imu, /limo_status, /tf, /tf_static, /map, /amcl_pose]
+validation:
+  header_offset_warning_sec: 5.0
+  tf_gap_warning_sec: 1.0
+  required_tf_frames: [odom, base_link, laser_link]
+  gap_warning_sec:
+    /scan: 0.5
+    /odom: 0.25
+    /odom/raw: 0.25
+    /imu: 0.25
+    /limo_status: 2.0
+    /limo/recording/camera/compressed: 1.0
 topics:
   - /scan
   - /imu
@@ -47,3 +59,4 @@ snapshot_nodes:
   - /limo_base
   - /local_ekf
   - /camera/ob_camera_node
+  - /robot_state_publisher

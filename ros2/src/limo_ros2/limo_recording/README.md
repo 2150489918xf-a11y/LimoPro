@@ -5,8 +5,12 @@
 
 离线分析的 v1 采集范围、条件话题和上传前验收标准见
 [导航离线分析采集清单与验收规则](../../../../docs/01-项目与开发/导航离线分析采集清单与验收规则.md)。
-该文档区分已实现的基础文件检查与待开发的时间、TF、转换及云端验收；当前 `saved` 不代表这些
-后续检查已经全部通过。
+该文档确定了时间、TF、转换及云端验收目标；当前 `saved` 不代表这些检查已经全部通过，
+已实现范围与限制见本页说明。
+
+v0.2 已实现录制结束后的文件/数量核对、基础时间检查、消息定义与校验清单，并提供独立的深度
+检查命令。MCAP 转换、Foxglove 布局验收和 R2 上传仍是后续阶段；不会因为本地 `saved` 就宣称
+云端可分析。
 
 ## 安装与启动
 
@@ -37,6 +41,8 @@ ros2 run limo_recording recorder
 开始后输入 `4` 检查 `camera_output` 计数是否增加、最后接收时间是否正常。
 这是输入接收状态；真正写入 bag 的各话题消息数在结束检查后报告。
 静止时 `/cmd_vel` 可能没有消息，不代表录制程序异常。
+v1 清单将连续基础输入列为必录项；`/cmd_vel`、目标、初始位姿、规划和增量更新属于按实际过程
+判断的话题，不会仅因零消息就判定文件损坏。
 
 默认输出 `~/limo_records`，可指定：
 
@@ -55,25 +61,35 @@ ros2 run limo_recording recorder --config /绝对路径/topics.yaml --qos /绝�
     └── 日期时间_备注_随机编号/
         ├── session.yaml             # 开始/结束时间、状态、消息数、警告、采集环境
         ├── events.jsonl             # 人工事件标记（有标记时创建）
+        ├── validation.json          # 文件/覆盖/基础时间报告；明确深度、MCAP、云端待检状态
+        ├── manifest.json            # 相对路径、大小、SHA-256，排除清单自身
         ├── bag/
         │   ├── metadata.yaml
         │   └── *.db3                # 默认按 1 GiB 分卷
         ├── config/
         │   ├── topics.yaml
+        │   ├── source-topics.yaml   # 操作员指定的原配置；topics.yaml 是含覆盖选项的实际配置
         │   ├── qos.yaml
+        │   ├── ros2-schemas.json    # 已录消息的递归序列化字段，包含 Action 生成类型
         │   ├── start/               # 开始时实际节点参数、话题列表、地图副本
         │   └── end/                 # 结束时再次快照
         └── logs/
             ├── rosout.jsonl         # 本会话收到的 ROS 日志（含节点名和源时间戳）
             ├── rosbag.log           # 录制进程 stdout/stderr
             ├── recorder/            # rosbag2 自身的 ROS 日志
-            └── tegrastats.log       # Jetson 1 Hz 资源状态；不存在时报告警告
+            ├── tegrastats.log       # Jetson 1 Hz 资源状态；不存在时报告警告
+            └── tegrastats.jsonl     # 同一输出附接收墙钟和 monotonic 时间，便于对齐
 ```
 
 录制从 rosbag2 成功启动开始，快照期间也会采集。刚开始的发现过程需要短暂时间；开始前的数据不会补录。
 默认 QoS 明确处理相机 Best Effort，以及地图/静态 TF 的 Transient Local，以便导航中途开始也能收到它们。
+高频小消息的接收队列分别为 IMU 200、里程计 100、TF 500、雷达 50，降低短暂写盘/调度抖动时
+因浅队列覆盖消息的风险；Best Effort 的兼容性不变，也不承诺任意负载下无丢包。
 图像使用独立 `/limo/recording/camera/compressed` 话题，关闭采集时停止压缩，导航相机继续运行。
-不会额外录原始图像、全量点云或大量 DWB 候选轨迹。话题白名单见配置。
+不额外录原始图像、未用于导航的点云或大量 DWB 候选轨迹。话题白名单见配置。
+启动时只读查询两张代价地图的实际参数，把启用图层配置的 observation_sources 加入白名单。
+这包括实际用于避障的点云；配置了输入但没有发布者时保留订阅并报告警告。此发现只在开始时
+执行，运行中更改传感器话题需要结束并重新开始实验，不会自动订阅所有 ROS 话题。
 
 `/rosout` 和 `rosout.jsonl` 保存录制期间节点发出的 ROS 日志，**不保证覆盖非 ROS 的 printf/stderr、
 开始前的日志或崩溃转储**。导航本身的 `~/.ros/log` 仍独立保留；没有重定向正在运行导航进程的终端。
@@ -83,6 +99,40 @@ ros2 run limo_recording recorder --config /绝对路径/topics.yaml --qos /绝�
 结束时停止本程序的相机压缩，向 rosbag2 发 SIGINT，等待完成数据库和 metadata 写入，再做 SQLite
 完整性检查。完整会话标记 `saved`；不完整会话也保留在 saved 中，但明确标记 `incomplete`，不会冒充成功。
 缺失相机、地图、TF 或关键数据会在会话警告中列出。不会因为缺一个话题就自动删除整次实验。
+`state=saved` 继续表示文件正常收尾；`validation_status=pass/warning/fail/error` 单独描述
+数据检查结果。基础项缺失可出现 `saved` 且 `validation_status=fail`，以保留能读取但不够全面的
+实验。MCAP、Foxglove 和云端检查分别保持 pending/not_checked，不会混入文件完整性结论。
+
+保存后生成 `manifest.json`。生成前已关闭录像、资源日志、ROS 日志和数据库；修改任何附件后
+清单都需要重建。自动生成失败会在结束结果的 `manifest_error` 中报告，不能据此开始正常上传。
+清单不是上传成功凭证，multipart ETag 也不能替代文件 SHA-256。
+
+参数快照增加发布者/QoS、主要包版本；robot_state_publisher 提供 URDF 时另存 robot.urdf。
+模型引用的网格、纹理尚未自动打包，完整目标 Action 请求/结果也尚未采集。消息定义来自已安装
+消息类的序列化字段，包含递归依赖但不伪造原始常量、注释；类型导出失败会显式标记不完整。
+
+## 保存后独立检查
+
+不需要启动导航或回放消息：
+
+```bash
+ros2 run limo_recording validate_session ~/limo_records/saved/某次测试
+ros2 run limo_recording validate_session ~/limo_records/saved/某次测试 --deep \
+  --output /tmp/某次测试-deep-check.json
+```
+
+普通检查可在安装 PyYAML 的电脑上使用本包 Python 模块运行，不要求 ROS。`--deep` 需要实车
+消息包、rclpy 和 OpenCV，逐条反序列化并解码图像，核对路径 frame_id、地图尺寸、TF 拓扑、
+动态边最大间断、相机标定尺寸及运动时是否有指令。它不初始化 ROS 节点，也不发送历史速度。
+为避免改坏归档哈希，`--output` 仅接受归档目录外的新文件。已录旧数据不会被修正或覆盖。
+
+自动结束检查只做结构、数量、各话题接收频率/最大间断、选定连续流 header 时间偏差/倒退和
+消息定义覆盖。阈值在 `config/topics.yaml` 的 validation 下，异常是线索，不证明传感器延迟
+或丢包原因。深度检查的 TF 拓扑也不等于验证每个时间点都能精确插值，更不等于定位准确。
+缺少足够发布端计数时，不能宣称“没有丢任何消息”。
+
+相机和状态曲线优先按 Log time 对齐；源 header 始终保留。已知旧 `/limo_status` 秒/纳秒单位
+错误和旧 `/plan` 内部空 frame_id 会被报告，不会在原始 bag 中静默改写。
 
 - Ctrl+C、正常关闭 stdin、SIGTERM：尽量正常收尾并保存。
 - rosbag2 异常退出或剩余磁盘低于默认 **3 GiB**：停止采集并保留数据，导航继续运行。
