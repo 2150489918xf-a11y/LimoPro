@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-01",
+  "environment": {
+    "robot": "LIMO Jetson Orin Nano aarch64",
+    "ros": "Foxy",
+    "rosbag2": "0.3.11",
+    "rosbridge": "1.3.1 official Foxy debs extracted into isolated directory",
+    "domain": 77,
+    "dds_interface": "lo",
+    "client": "Windows Python websocket-client 1.8.0 plus installed Foxglove desktop",
+    "real_navigation_active": false
+  },
+  "official_foxglove_bridge": {
+    "passed": false,
+    "reason": "No official Foxy binary; inspected 0.2.1 and 0.7.0 require rclcpp generic subscription/publisher API missing from installed Foxy; no source port attempted",
+    "source_tags": {
+      "0.2.1": "8fdef727f2f63b3b9fbfd50fff5c790fe7c78567",
+      "0.7.0": "21ebdf08c1686580b7e75c9a694a14ae7265f49b"
+    }
+  },
+  "rosbridge_core": {
+    "websocket_success": true,
+    "received_counts": {
+      "/tf_static": 8,
+      "/scan": 631,
+      "/tf": 3767,
+      "/odom": 3139,
+      "/map": 2,
+      "/local_costmap/costmap": 114,
+      "/limo/recording/camera/compressed": 239,
+      "/limo_status": 126,
+      "/plan": 37,
+      "/local_plan": 370
+    },
+    "decoded_jpeg_frames": 239,
+    "bytes": 29576543,
+    "services": {
+      "connected:inspect-0": {
+        "result": true,
+        "keys": [
+          "topics",
+          "types"
+        ]
+      },
+      "connected:inspect-1": {
+        "result": true,
+        "keys": [
+          "topics",
+          "types",
+          "typedefs_full_text"
+        ]
+      },
+      "reconnected:inspect-0": {
+        "result": true,
+        "keys": [
+          "topics",
+          "types"
+        ]
+      },
+      "reconnected:inspect-1": {
+        "result": true,
+        "keys": [
+          "topics",
+          "types",
+          "typedefs_full_text"
+        ]
+      }
+    },
+    "gui_observation": "A separate Foxglove Rosbridge tab displayed updating compressed camera, map/scan/costmap and numeric curves; test tab closed afterward",
+    "phases": [
+      {
+        "label": "connected",
+        "started_epoch": 1796131259.3695216,
+        "counts": {
+          "/tf_static": 4,
+          "/scan": 280,
+          "/tf": 1671,
+          "/odom": 1393,
+          "/map": 1,
+          "/local_costmap/costmap": 52,
+          "/limo/recording/camera/compressed": 106,
+          "/limo_status": 56,
+          "/plan": 10,
+          "/local_plan": 98
+        },
+        "bytes": 12375753,
+        "ended_epoch": 1796131289.354641
+      },
+      {
+        "label": "reconnected",
+        "started_epoch": 1796131304.3759608,
+        "counts": {
+          "/tf": 2096,
+          "/tf_static": 4,
+          "/limo/recording/camera/compressed": 133,
+          "/odom": 1746,
+          "/scan": 351,
+          "/map": 1,
+          "/local_plan": 272,
+          "/limo_status": 70,
+          "/plan": 27,
+          "/local_costmap/costmap": 62
+        },
+        "bytes": 17200790,
+        "ended_epoch": 1796131339.3971994
+      }
+    ],
+    "all_sources_captured": {
+      "sqlite_integrity": "ok",
+      "source_messages": 48088,
+      "counts_equal": true,
+      "all_payload_hashes_equal": true,
+      "extra_runtime_logs": {
+        "rosbridge_websocket": 45
+      },
+      "client_disconnected_seconds": 15.001625061035156,
+      "bag_messages_while_client_disconnected": {
+        "/amcl_pose": 59,
+        "/camera/color/camera_info": 150,
+        "/cmd_vel": 93,
+        "/global_costmap/costmap": 10,
+        "/global_costmap/published_footprint": 15,
+        "/imu": 1498,
+        "/limo/recording/camera/compressed": 59,
+        "/limo_status": 30,
+        "/local_costmap/costmap": 27,
+        "/local_costmap/published_footprint": 150,
+        "/local_plan": 90,
+        "/navigate_to_pose/_action/feedback": 1412,
+        "/navigate_to_pose/_action/status": 2,
+        "/odom": 750,
+        "/odom/raw": 749,
+        "/plan": 10,
+        "/rosout": 44,
+        "/scan": 151,
+        "/tf": 901
+      },
+      "source_db_sha256": "9901282d5ca744b27b63a32e3a3e1c8c90197a20d0a03ef3bfa0f7a7536eeda2",
+      "all_children_exited": true
+    }
+  },
+  "limitations": [
+    "Nav2 Action feedback subscription fails in unmodified rosbridge 1.3.1",
+    "Calling /rosapi/message_details for LimoStatus caused AttributeError and rosapi process exit; /rosapi/topics_and_raw_types succeeded",
+    "Mixed transient/volatile /rosout publishers produced durability mismatch for the rosbridge subscriber; completeness of real-time logs not accepted",
+    "No actual-navigation CPU/latency/full-rate camera test; historical JPEG replay averaged about 3.8 FPS",
+    "No production service, startup config, ROS upgrade, R2 upload or new native MCAP test performed"
+  ],
+  "recording": {
+    "publish_start_epoch": 1796131261.0189888,
+    "publish_end_epoch": 1796131381.018515,
+    "published_counts": {
+      "/odom/raw": 5995,
+      "/imu": 11987,
+      "/amcl_pose": 382,
+      "/map": 1,
+      "/navigate_to_pose/_action/status": 12,
+      "/tf_static": 4,
+      "/odom": 5996,
+      "/tf": 7201,
+      "/scan": 1205,
+      "/local_costmap/costmap": 215,
+      "/limo/recording/camera/compressed": 456,
+      "/global_costmap/costmap": 80,
+      "/local_costmap/published_footprint": 1198,
+      "/camera/color/camera_info": 1198,
+      "/limo_status": 240,
+      "/global_costmap/published_footprint": 120,
+      "/rosout": 177,
+      "/navigate_to_pose/_action/feedback": 10104,
+      "/plan": 70,
+      "/local_plan": 687,
+      "/cmd_vel": 760
+    },
+    "recorder_stop_seconds": 0.3146208910002315,
+    "recorder_returncode": 2,
+    "rosbridge_returncode": 0,
+    "rosapi_returncode": 0
+  },
+  "failed_trial": {
+    "error": "A child process exited during streaming",
+    "returncodes": {
+      "recorder_returncode": 2,
+      "rosbridge_returncode": 0,
+      "rosapi_returncode": 1
+    },
+    "harness_behavior": "Harness stopped all owned children after detecting rosapi exit; not evidence that rosbag requires rosapi"
+  },
+  "cleanup": {
+    "test_processes_remaining": false,
+    "port_19090_listening": false,
+    "original_db_unchanged": true,
+    "temporary_gui_tab_closed": true
+  }
+}
