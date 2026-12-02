@@ -48,6 +48,11 @@ topics:
   - /camera/color/camera_info
   - /rosout
   - /parameter_events
+  # Optional managed-task context; no messages is normal before adapter deployment.
+  - /ops/navigation/goal
+  - /ops/navigation/context
+  - /ops/navigation/events
+  - /ops/navigation/state
 snapshot_nodes:
   - /controller_server
   - /local_costmap/local_costmap

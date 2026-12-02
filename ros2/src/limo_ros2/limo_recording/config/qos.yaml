@@ -57,3 +57,23 @@
   durability: volatile
   history: keep_last
   depth: 100
+/ops/navigation/goal:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/ops/navigation/state:
+  reliability: reliable
+  durability: transient_local
+  history: keep_last
+  depth: 1
+/ops/navigation/context:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 200
+/ops/navigation/events:
+  reliability: reliable
+  durability: volatile
+  history: keep_last
+  depth: 200

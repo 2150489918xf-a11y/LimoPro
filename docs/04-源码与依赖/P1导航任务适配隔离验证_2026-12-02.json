@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "stage": "P1 isolated Action and protocol, not production acceptance",
+  "environment": {
+    "ros": "Foxy",
+    "rosbridge": "1.3.1",
+    "domain": 77,
+    "dds_interface": "lo",
+    "action": "/ops_test/navigate_to_pose",
+    "real_navigation_started": false
+  },
+  "unit_and_ros_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "windows_websocket": {
+    "success": true,
+    "received": {
+      "/ops/navigation/context": 22,
+      "/ops/navigation/events": 20,
+      "/ops/navigation/goal": 3,
+      "/ops_test/initialpose": 1
+    },
+    "disconnected_seconds": 1.2516639,
+    "state_after_reconnect": "succeeded"
+  },
+  "bag_readback": {
+    "sqlite_integrity": "ok",
+    "counts": {
+      "/ops/navigation/context": 26,
+      "/ops/navigation/events": 26,
+      "/ops/navigation/state": 26,
+      "/ops/navigation/goal": 3,
+      "/ops_test/initialpose": 1
+    },
+    "task_events_match_journal": true,
+    "task_events": 26,
+    "succeeded": 2,
+    "canceled": 1,
+    "journal_events": 28,
+    "context_messages": 26,
+    "log_levels": [
+      20,
+      30
+    ],
+    "all_test_children_exited": true,
+    "port_19090_closed": true,
+    "real_ros_processes_started": false
+  },
+  "children_exit_codes": {
+    "recorder_returncode": 2,
+    "mock_returncode": 0,
+    "rosbridge_returncode": 0,
+    "rosapi_returncode": 0
+  },
+  "all_children_exited": true,
+  "limitations": [
+    "No Lichtblick live GUI or tablet test",
+    "No production readiness provider or restart recovery",
+    "No real localization, goal, chassis motion, headless mode or R2 changes",
+    "Normal recording profile task-topic additions are committed but not deployed to the real workspace"
+  ]
+}

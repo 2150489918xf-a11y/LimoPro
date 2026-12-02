@@ -4,6 +4,9 @@
 本目录当前交付 P0：固定版本的 Lichtblick 获取与只读静态托管，不是正式设备控制 API。
 没有 ROS 发布、服务启停、自动上传或车端开机修改。
 
+P1任务适配原型位于[limo_ops](../../ros2/src/limo_ros2/limo_ops/README.md)。它只在域77与模拟
+Action Server运行，独立于此只读HTTP服务；没有把控制API悄悄加到8088端口。
+
 ## 准备固定版本
 
 需要 Python 3.8+；不需要 ROS、Node.js、npm 或 Docker。Windows/Linux 共用脚本。
