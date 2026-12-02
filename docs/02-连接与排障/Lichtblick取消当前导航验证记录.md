@@ -78,3 +78,70 @@ Request: {}
 
 部署沿用`/home/agilex/limo_records_validation/live-view-20261202/`的独立桥接，未加入开机启动。
 机器可读摘要见[验证结果](../04-源码与依赖/Lichtblick取消导航验证_2026-12-02.json)。
+
+## 实车反馈后的时序排查
+
+用户反馈“导航过程中调用取消，但小车没有取消”。本轮没有代替用户发实车目标或取消，
+也没有重启实车 Nav2。不能把隔离测试通过当作实车停车验收通过。
+
+原桥接的三次调用均进入取消回调，日志如下（北京时间，精度截取到毫秒）：
+
+| 后端处理时间 | 事件 | 结果 |
+| --- | --- | --- |
+| 11:09:07.785 | cancel_not_sent | No active Nav2 navigation task |
+| 11:09:36.084 | cancel_not_sent | No active Nav2 navigation task |
+| 11:11:35.255 | cancel_not_sent | No active Nav2 navigation task |
+
+第一轮还有独立的控制器日志：11:08:56.098 开始控制，11:09:05.620 记录
+`Reached the goal!`，比取消回调早约2.165秒。之后直接订阅原生 NavigateToPose 状态，
+三个对应 UUID 均为 SUCCEEDED。以上证明请求到过后端，并且第一轮控制器已先报告到达；
+**不能据此还原用户按按钮的时刻，也不能认定另外两轮的物理运动及网页延迟已查清。**
+
+随后30秒只读对比原生 Action 和桥接快照，共60次：没有活动任务，未出现两边活动状态
+不一致；查询延迟最小44.8ms、中位93.8ms、最大601.5ms。这个结果来自空闲窗口，不能证明
+导航负载下或既有网页连接中的命令延迟。
+
+额外建立 JSON 图像/雷达/里程计探针连接时，由于已有客户端使用 cbor-raw，共享的旧
+rosbridge 订阅触发 JSON 转换异常，未得到可用的图像年龄测量。探针已关闭，不能把这个
+失败样本解释成原网页的图像延迟，也没有为本轮改写上游多客户端订阅实现。
+
+### 增补诊断信息
+
+- `NAV_CANCEL_CALL`：请求 ID 和协议队列开始处理调用的时间。
+- `NAV_CANCEL_EVALUATE`：执行取消回调时的任务状态快照。
+- `NAV_GOAL_STATUS`：实际观察到的 UUID、状态、接受时间和观察时间。
+- `observed_goals`：保留最近16条历史任务和当前活动任务；状态快照同时给出接收/查询时间。
+- 无活动任务时返回 `success=false`，消息附上最近观察到的任务及终态。
+
+注意 rosbridge 的外层 `result=true` 仅说明 RPC 正常完成；真正是否提交取消，看
+`values.success`（Service Call 面板的响应对象里通常直接显示为 `success`）。
+接受取消也仍不等于最后已经取消，最终需确认同一个 UUID 的 status=5。
+
+观察时间不是服务器的状态转移时间，尤其桥接重启后会收到 Transient Local 历史状态。
+上次取消的 `final_outcome` 会保留；如果开始新的任务，要以新的 `active_goals` 和 UUID
+判断，不能只看旧的 `goal_canceled` 字段。
+
+### 使用已安装的真实 Foxy BT 导航器验证
+
+新增[验证脚本](../../scripts/validate-cancel-real-bt.py)，在域77、loopback、临时19093端口运行
+小车已安装的 `nav2_bt_navigator` 二进制，仅替换隔离环境中的 ComputePathToPose 和
+FollowPath 为模拟服务器，不连接底盘。行为树仅含规划和跟踪两个节点，未覆盖真实控制器
+与恢复动作的全部组合。
+
+最终 trial3 通过：
+
+1. 经 WebSocket `/goal_pose` 下发隔离目标，真实 BT 导航器执行，模拟 FollowPath 正在运行。
+2. 经同一个 WebSocket 调用 `cancel_current`，BT 主任务和下游 FollowPath 都进入 CANCELED。
+3. 本次从提交服务调用到观察到取消终态约58ms，是隔离测试结果，不能当作实车停车时间。
+4. 新任务正常完成后调用取消，明确返回 `success=false` 和 `SUCCEEDED`，没有伪报成功。
+5. 测试进程返回0，临时19093端口关闭。
+
+trial1 使用了较新消息版本的 `goal` 字段，而车端 Foxy 的 ComputePathToPose 字段为 `pose`，
+测试夹具因此失败，已修正；trial2 的取消本身通过，但夹具把正常完成时的 FollowPath
+更新次数限制得过严，已修正。两轮临时进程均已清理。
+
+增加诊断后的原模拟服务器回归场景也全部通过，临时19092端口关闭。
+最终增加了重启后多条历史状态同时到达的排序处理，以接受时间区分同一观察时刻的任务；
+最终代码的 trial4 再次通过上述两个场景，取消调用到观察终态约54ms，两个子进程均返回0。
+车端部署仅重启独立桥接，Nav2 launch PID8518、bt_navigator PID8535 均保持不变。
+实车侧只读确认了新快照字段可用；**仍需现场在活动任务期间验证一次实际取消停车**。

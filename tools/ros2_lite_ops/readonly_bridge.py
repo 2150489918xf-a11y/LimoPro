@@ -71,6 +71,10 @@ def bridge_worker(prefix, address, port, allow_goal_pose=False):
 
     class ReadService(CallService):
         def call_service(self, message):
+            if message.get('service') == '/ops/navigation/cancel_current':
+                self.protocol.node_handle.get_logger().info(
+                    'NAV_CANCEL_CALL id={} protocol_received_at_ns={}'.format(
+                        message.get('id'), self.protocol.node_handle.get_clock().now().nanoseconds))
             cancel_services = {'/ops/navigation/cancel_current', '/ops/navigation/get_cancel_state'}
             allowed = READ_SERVICES | (cancel_services if allow_goal_pose else set())
             metadata = {'/rosapi/service_request_details', '/rosapi/service_response_details'}

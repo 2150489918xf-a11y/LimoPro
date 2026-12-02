@@ -4,6 +4,10 @@ import json
 import time
 
 
+STATUS_NAMES = {0: 'UNKNOWN', 1: 'ACCEPTED', 2: 'EXECUTING', 3: 'CANCELING',
+                4: 'SUCCEEDED', 5: 'CANCELED', 6: 'ABORTED'}
+
+
 def unique_active_goal(statuses):
     """Return (nonzero UUID bytes, status), refusing ambiguous active tasks."""
     active = {}
@@ -33,6 +37,8 @@ class NavigationCancel:
         self.node = node
         self.statuses = []
         self.status_seen = False
+        self.status_received_at_ns = None
+        self.observed_goals = {}
         self.target = None
         self.pending = None
         self.last_event = None
@@ -54,6 +60,9 @@ class NavigationCancel:
     def snapshot(self):
         return {'scope': 'unique_current_nav2_goal_any_source',
                 'status_received': self.status_seen,
+                'snapshot_at_ns': self.node.get_clock().now().nanoseconds,
+                'status_received_at_ns': self.status_received_at_ns,
+                'observed_goals': list(self.observed_goals.values()),
                 'active_goals': [{'uuid': identity.hex(), 'status': status}
                                  for identity, status in self.statuses if status in (1, 2, 3)],
                 'selected_uuid': self.target.hex() if self.target else None,
@@ -76,6 +85,26 @@ class NavigationCancel:
         statuses = [(bytes(s.goal_info.goal_id.uuid), s.status) for s in message.status_list]
         changed = not self.status_seen or statuses != self.statuses
         self.status_seen = True
+        self.status_received_at_ns = self.node.get_clock().now().nanoseconds
+        for entry in message.status_list:
+            identity = bytes(entry.goal_info.goal_id.uuid).hex()
+            previous = self.observed_goals.get(identity)
+            if previous is None or previous['status'] != entry.status:
+                observation = {
+                    'uuid': identity, 'status': entry.status,
+                    'status_name': STATUS_NAMES.get(entry.status, 'UNKNOWN'),
+                    'accepted_at_ns': (entry.goal_info.stamp.sec * 1000000000 +
+                                       entry.goal_info.stamp.nanosec),
+                    # An observation timestamp is not the server's transition timestamp.
+                    'observed_at_ns': self.status_received_at_ns,
+                }
+                self.observed_goals[identity] = observation
+                self.node.get_logger().info('NAV_GOAL_STATUS ' + json.dumps(observation))
+        # Bound historical diagnostics; currently active UUIDs must remain available.
+        active_ids = {identity.hex() for identity, status in statuses if status in (1, 2, 3)}
+        historical = [identity for identity in self.observed_goals if identity not in active_ids]
+        for identity in historical[:-16]:
+            del self.observed_goals[identity]
         self.statuses = statuses
         if self.target:
             for identity, status in self.statuses:
@@ -95,6 +124,7 @@ class NavigationCancel:
 
     def cancel(self, request, response):
         from action_msgs.srv import CancelGoal
+        self.node.get_logger().info('NAV_CANCEL_EVALUATE ' + json.dumps(self.snapshot()))
         try:
             if not self.status_seen:
                 raise ValueError('Nav2 status has not been received yet')
@@ -139,7 +169,13 @@ class NavigationCancel:
         except (ValueError, RuntimeError) as exc:
             response.success = False
             response.message = str(exc)
-            self.event('cancel_not_sent', reason=str(exc))
+            latest = max(self.observed_goals.values(),
+                         key=lambda item: (item['observed_at_ns'], item['accepted_at_ns']),
+                         default=None)
+            if latest is not None and not any(status in (1, 2, 3) for _, status in self.statuses):
+                response.message += '; last observed task {} is {}'.format(
+                    latest['uuid'], latest['status_name'])
+            self.event('cancel_not_sent', reason=str(exc), last_observed_goal=latest)
         return response
 
     def check_timeout(self):

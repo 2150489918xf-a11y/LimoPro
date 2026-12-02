@@ -50,6 +50,17 @@ P1受管任务接口，重复目标行为沿用Nav2，不具备P1任务归属和
 状态可通过Raw Messages订阅 `/ops/navigation/cancel_state`，或Service Call查询
 `/ops/navigation/get_cancel_state`（同样是Trigger、请求`{}`）。
 
+检查响应中的 `success` 和 `message`。rosbridge 外层 `result=true` 只说明服务调用正常返回，
+响应里的 `success=false` 表示没有提交取消。无活动任务时，`message` 会附上最近观察到的任务
+及其 `SUCCEEDED/CANCELED/ABORTED` 状态。快照的 `active_goals` 用于判断当前是否仍有任务，
+`final_outcome` 保留的是上一次取消所跟踪任务的终态，应连同 UUID 阅读。
+
+为排查时序，快照包含 `snapshot_at_ns`、`status_received_at_ns` 和最近16条历史任务的
+`observed_goals`（以及当前活动任务）。日志记录 `NAV_CANCEL_CALL`、`NAV_CANCEL_EVALUATE`、
+`NAV_GOAL_STATUS`。`observed_at_ns` 是桥接观察状态的时间，重连/重启时收到的历史终态不能
+当作刚刚发生的任务结束；`protocol_received_at_ns` 是协议队列开始处理调用的时间，不能
+代替浏览器点击时间。
+
 服务只选择 `/navigate_to_pose/_action/status` 中唯一的活动UUID，再向内部取消服务发
 **非零明确UUID、零stamp**的请求。没有任务则返回失败，有多个活动任务则拒绝；不开放cancel-all
 或原始取消服务给网页。取消应答与最终结束分开：`cancel_requested` →

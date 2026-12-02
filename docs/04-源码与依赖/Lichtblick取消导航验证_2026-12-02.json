@@ -42,6 +42,62 @@
   "cancel_all_enabled": false,
   "raw_cancel_service_exposed": false,
   "actual_robot_stop_verified": false,
+  "followup_after_user_report": {
+    "reported_cancel_calls": [
+      {"backend_time": "2026-12-02T11:09:07.785+08:00", "event": "cancel_not_sent", "reason": "No active Nav2 navigation task"},
+      {"backend_time": "2026-12-02T11:09:36.084+08:00", "event": "cancel_not_sent", "reason": "No active Nav2 navigation task"},
+      {"backend_time": "2026-12-02T11:11:35.255+08:00", "event": "cancel_not_sent", "reason": "No active Nav2 navigation task"}
+    ],
+    "first_controller_reached_goal": "2026-12-02T11:09:05.620+08:00",
+    "first_cancel_callback_after_controller_goal_seconds": 2.165169286,
+    "browser_click_time_known": false,
+    "idle_readonly_comparison": {
+      "duration_seconds": 30,
+      "samples": 60,
+      "active_samples": 0,
+      "native_bridge_mismatches": 0,
+      "query_latency_ms": {"minimum": 44.795587, "median": 93.786791, "maximum": 601.461235},
+      "navigation_load_latency_verified": false
+    },
+    "raw_and_json_mixed_subscription_probe": {
+      "usable_image_age_result": false,
+      "reason": "Old rosbridge shared raw subscriptions cannot be converted by a second JSON client",
+      "probe_closed": true,
+      "upstream_dependency_modified": false
+    },
+    "real_foxy_bt_isolated_test": {
+      "artifact": "/home/agilex/limo_records_validation/cancel-real-bt-20261202-trial3/result.json",
+      "success": true,
+      "domain": 77,
+      "transport": "loopback IPv4, multicast disabled",
+      "actual_installed_bt_navigator_binary": true,
+      "compute_path_and_follow_path_simulated": true,
+      "websocket_goal_pose_entry_used": true,
+      "bt_goal_final_status": 5,
+      "child_follow_path_final_status": 5,
+      "cancel_call_to_observed_final_seconds": 0.058039045,
+      "completed_task_cancel_rejected_with_succeeded_context": true,
+      "process_returncodes": [0, 0],
+      "temporary_port_19093_closed": true
+    },
+    "mock_regression_after_diagnostics": {
+      "artifact": "/home/agilex/limo_records_validation/cancel-diagnostic-mock-20261202-trial1/result.json",
+      "success": true,
+      "temporary_port_19092_closed": true
+    },
+    "final_code_real_bt_smoke": {
+      "artifact": "/home/agilex/limo_records_validation/cancel-real-bt-20261202-trial4/result.json",
+      "success": true,
+      "cancel_call_to_observed_final_seconds": 0.053614869,
+      "completed_task_cancel_rejected_with_succeeded_context": true,
+      "process_returncodes": [0, 0],
+      "temporary_port_19093_closed": true
+    },
+    "production_goal_status_and_request_timing_diagnostics_deployed": true,
+    "real_nav2_restarted": false,
+    "agent_sent_real_goal_or_cancel": false,
+    "physical_cancel_issue_fully_reproduced_or_resolved": false
+  },
   "limitations": [
     "Current task may originate from RViz or another client",
     "No real cancellation or stopping test performed",
