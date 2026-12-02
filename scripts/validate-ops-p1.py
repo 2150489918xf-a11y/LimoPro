@@ -17,7 +17,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--port', type=int, default=19090)
+    parser.add_argument('--seconds', type=int, default=110, help='Bounded fixture lifetime, maximum 600')
     args = parser.parse_args()
+    if not 10 <= args.seconds <= 600:
+        parser.error('Fixture lifetime must be 10-600 seconds')
     root = Path('/home/agilex/limo_records_validation/ops-p1-20261202').resolve()
     if root not in args.output.resolve().parents:
         parser.error('Output must be a new child of the isolated validation root')
@@ -65,7 +68,7 @@ def main():
         if not mock.is_file():
             mock = root / 'ws/src/limo_ops/test/mock_runtime.py'
         start('mock', [sys.executable, '-u', str(mock), '--output', str(args.output),
-                       '--validation-id', validation_id])
+                       '--validation-id', validation_id, '--seconds', str(args.seconds + 10)])
         topics = ['/ops/navigation/context', '/ops/navigation/events', '/ops/navigation/state',
                   '/ops/navigation/goal', '/ops_test/initialpose']
         qos = args.output / 'qos.json'
@@ -77,7 +80,7 @@ def main():
         report_path = args.output / 'result.json'
         report_path.write_text(json.dumps(report, indent=2))
         print('P1_READY', json.dumps(report), flush=True)
-        end = time.monotonic() + 110
+        end = time.monotonic() + args.seconds
         while not stopping and time.monotonic() < end and not (args.output / 'stop').exists():
             if any(p.poll() is not None for _, p in children):
                 raise RuntimeError('A test child exited unexpectedly')

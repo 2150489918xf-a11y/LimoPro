@@ -13,6 +13,8 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from nav2_msgs.action import NavigateToPose
+from nav_msgs.msg import OccupancyGrid
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 
 from limo_ops.navigation import Navigation, ACTION, require_isolated_environment
 
@@ -24,14 +26,26 @@ def main():
     parser.add_argument('--seconds', type=float, default=120)
     args = parser.parse_args()
     require_isolated_environment()
-    if not 10 <= args.seconds <= 180:
-        parser.error('Bounded test duration must be 10-180 seconds')
+    if not 10 <= args.seconds <= 620:
+        parser.error('Bounded test duration must be 10-620 seconds')
     rclpy.init(args=[])
     node = Node('ops_websocket_mock_nav2', enable_rosout=False)
     adapter = Navigation(args.output / 'task-events.jsonl', ready=lambda: (True, 'isolated_fixture'),
                          validation_id=args.validation_id)
     outcomes = []
     stopping = threading.Event()
+    qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                     durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    map_pub = node.create_publisher(OccupancyGrid, '/ops_test/map', qos)
+    grid = OccupancyGrid()
+    grid.header.frame_id = 'map'
+    grid.header.stamp = node.get_clock().now().to_msg()
+    grid.info.resolution = .5
+    grid.info.width = grid.info.height = 20
+    grid.info.origin.position.x = grid.info.origin.position.y = -5.
+    grid.info.origin.orientation.w = 1.
+    grid.data = [100 if x in [0,19] or y in [0,19] else 0 for y in range(20) for x in range(20)]
+    map_pub.publish(grid)
 
     def execute(handle):
         end = time.monotonic() + (5 if handle.request.pose.pose.position.x == 2 else .6)

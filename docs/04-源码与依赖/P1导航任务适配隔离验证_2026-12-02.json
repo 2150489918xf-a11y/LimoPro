@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-02",
   "timezone": "Asia/Shanghai",
-  "stage": "P1 isolated Action and protocol, not production acceptance",
+  "stage": "P1 isolated Action, protocol and desktop browser core operations, not production acceptance",
   "environment": {
     "ros": "Foxy",
     "rosbridge": "1.3.1",
@@ -57,9 +57,112 @@
   },
   "all_children_exited": true,
   "limitations": [
-    "No Lichtblick live GUI or tablet test",
+    "Desktop core operations tested against mock only; GUI cancellation, fixed layout and tablet touch not accepted",
     "No production readiness provider or restart recovery",
     "No real localization, goal, chassis motion, headless mode or R2 changes",
     "Normal recording profile task-topic additions are committed but not deployed to the real workspace"
-  ]
+  ],
+  "lichtblick_desktop_ui": {
+    "version": "1.31.0",
+    "browser": "Chrome",
+    "local_origin": "http://127.0.0.1:8089",
+    "date": "2026-12-02",
+    "approximate_time": "09:58-10:02 +08:00",
+    "validation_id": "42728e5ecc0441209fbb66ef865b2f9b",
+    "test_only": true,
+    "synthetic_map": {
+      "topic": "/ops_test/map",
+      "frame_id": "map",
+      "width": 20,
+      "height": 20,
+      "resolution_m": 0.5
+    },
+    "passed": [
+      "Rosbridge connection and isolated state identity",
+      "3D synthetic map display in map frame",
+      "PoseStamped goal via two map clicks",
+      "Successful task result with target and task/action IDs",
+      "Two initial pose requests forwarded to isolated output",
+      "Native Log panel displayed initial pose events"
+    ],
+    "bag_readback": {
+      "sqlite_integrity": "ok",
+      "counts": {
+        "/ops/navigation/context": 11,
+        "/ops/navigation/state": 11,
+        "/ops/navigation/events": 11,
+        "/ops/navigation/goal": 1,
+        "/ops_test/initialpose": 2
+      },
+      "context_messages": 11,
+      "journal_events": 13,
+      "task_events_match_journal": true,
+      "events": {
+        "received": 1,
+        "sending": 1,
+        "accepted": 1,
+        "feedback": 3,
+        "succeeded": 1,
+        "initial_pose_requested": 2,
+        "initial_pose_published": 2
+      },
+      "goals": [
+        {
+          "frame_id": "map",
+          "x": -1.5746688710069847,
+          "y": 0.5127229260985171
+        }
+      ],
+      "initial_poses": [
+        {
+          "frame_id": "map",
+          "covariance_x": 0.25,
+          "covariance_y": 0.25,
+          "covariance_yaw": 0.06853892060437211
+        },
+        {
+          "frame_id": "map",
+          "covariance_x": 0.25,
+          "covariance_y": 0.25,
+          "covariance_yaw": 0.06853892060437211
+        }
+      ],
+      "log_levels": [
+        20
+      ],
+      "port_19090_closed": true,
+      "test_processes_remaining": [],
+      "mock_results": {
+        "test_only": true,
+        "action": "/ops_test/navigate_to_pose",
+        "outcomes": [
+          "succeeded"
+        ],
+        "validation_id": "42728e5ecc0441209fbb66ef865b2f9b"
+      },
+      "result": {
+        "validation_id": "42728e5ecc0441209fbb66ef865b2f9b",
+        "domain": 77,
+        "port": 19090,
+        "test_only": true,
+        "recorder_returncode": 2,
+        "mock_returncode": 0,
+        "rosbridge_returncode": 0,
+        "rosapi_returncode": 0,
+        "all_children_exited": true
+      }
+    },
+    "bag_sha256": "2bf9fbd5c68cbd0c7b1ee6595ad911281870a5606d5573058c799e28440cdc8b",
+    "cleanup": {
+      "own_browser_tab_closed": true,
+      "own_port_8089_closed": true,
+      "user_port_8088_unchanged": true
+    },
+    "not_verified": [
+      "GUI cancellation",
+      "Exported fixed layout",
+      "Tablet touch",
+      "Real Nav2/localization/motion"
+    ]
+  }
 }

@@ -30,7 +30,7 @@ Feedback最多输出5Hz摘要，原始Action反馈可另录。目标/状态/上�
 原始stamp区分，不能把来自浏览器的时间直接当机器人采样时间。
 
 实现的ready provider当前由隔离fixture提供。生产接入仍需真实模式/地图/定位/控制权检查、
-管理器恢复、鉴权和白名单，与现场Lichtblick实际联调。外部Action只能观察其状态并阻止新任务，
+管理器恢复、鉴权和白名单，以及真实Nav2现场联调。外部Action只能观察其状态并阻止新任务，
 不声称知道其原始目标，不接管/取消外部任务。域号不是安全认证，当前隔离约束用于防误用。
 
 ## 测试
@@ -46,3 +46,20 @@ ROS测试需要显式`LIMO_OPS_ISOLATED_TEST=1`及守卫要求的环境；否则
 设备。`scripts/validate-ops-p1.py`建立有界fixture、临时rosbridge/rosapi及SQLite录制，Windows
 `scripts/validate-ops-websocket.py`在nonce验证mock身份后才会发布测试请求。
 此测试不是生产启动脚本，不会安装正式常驻服务。
+
+已用 Lichtblick 1.31.0 的原生面板验证隔离地图点选、成功状态和初始位姿转发：
+
+1. 使用独立浏览器来源/布局，选择 **Rosbridge** 连接测试协调器输出的地址；先核对
+   `/ops/navigation/state` 中的 `test_only`、模拟 Action 和本轮 `validation_id`。
+2. 在 3D 面板启用 `/ops_test/map`，Display frame 选择 `map`。
+3. 在 Publish 中选择 **Pose (geometry_msgs/PoseStamped)**，Topic 填
+   `/ops/navigation/request_goal`。启用点选工具后，第一次点击位置，第二次点击确定方向并发送。
+4. Raw Messages 选择 `/ops/navigation/state`；Log 选择 `/ops/navigation/events`。
+   成功状态包含目标坐标、request/task/Action UUID 与时间戳。
+5. 初始位姿使用 **Pose estimate (geometry_msgs/PoseWithCovarianceStamped)**，Topic 填
+   `/ops/localization/request_initial_pose`，同样分两次点击位置和方向。
+   `initial_pose_published` 只表示转发到 `/ops_test/initialpose`，不表示真实定位已完成。
+
+协调器默认运行110秒，人工UI验证可指定 `--seconds 600`，最高600秒；写入本轮输出目录的
+`stop`文件可提前结束并收尾录制。取消协议已通过Windows客户端验证，GUI取消按钮、可分发的
+固定布局和平板交互尚未验收。详见[隔离验证记录](../../../../docs/02-连接与排障/P1导航任务适配隔离验证记录.md)。
