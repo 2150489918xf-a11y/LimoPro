@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "lichtblick": {
+    "version": "1.31.0",
+    "tag": "v1.31.0",
+    "commit": "a6c0f86d7e050132df0f0b3717ad5f3ea917bafb",
+    "repository": "https://github.com/lichtblick-suite/lichtblick",
+    "release": "https://github.com/lichtblick-suite/lichtblick/releases/tag/v1.31.0",
+    "archive_url": "https://github.com/lichtblick-suite/lichtblick/releases/download/v1.31.0/lichtblick-web.tar.gz",
+    "archive_bytes": 40752745,
+    "archive_sha256": "53e82b04c887cba89e6cb382128943929c13eedce5e80578f4a11c98cb5610df",
+    "license": "MPL-2.0",
+    "license_url": "https://raw.githubusercontent.com/lichtblick-suite/lichtblick/v1.31.0/LICENSE",
+    "license_sha256": "da67717958c4e82555a863399c875f65a1d019084d9b3b1097ef89cae4806a84",
+    "source_modified": false
+  }
+}
