@@ -1,0 +1,6 @@
+# Cloudflare R2 stores the authoritative reports, plots, tables and recordings.
+# Keep only the small index files in Git. All local case directories are caches.
+/*
+!/.gitignore
+!/README.md
+!/r2-index.json

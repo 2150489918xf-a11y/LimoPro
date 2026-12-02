@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "authoritative_storage": "Cloudflare R2",
+  "policy": {
+    "git_tracks": [
+      "README.md",
+      ".gitignore",
+      "r2-index.json"
+    ],
+    "local_analysis_directories": "ignored cache only",
+    "raw_mcap": "reference original experiment object; do not upload another copy with analysis",
+    "completion": "upload payloads, verify full SHA-256 readback, publish complete.json last"
+  },
+  "analyses": [
+    {
+      "analysis_id": "20261202-001",
+      "date_china": "2026-12-02",
+      "experiment_name": "缝隙测试第二次",
+      "topic": "零前进速度与导航卡顿",
+      "session_id": "7af7ff438cfc4f3889259128413d446a",
+      "bucket": "limopro",
+      "prefix": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/",
+      "report_key": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/分析报告.md",
+      "index_key": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/README.md",
+      "data_prefix": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/数据/",
+      "figures_prefix": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/图表/",
+      "receipt": {
+        "schema_version": 1,
+        "analysis_id": "20261202-001",
+        "session_id": "7af7ff438cfc4f3889259128413d446a",
+        "bucket": "limopro",
+        "prefix": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/",
+        "uri": "s3://limopro/recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/",
+        "uploaded_at_china": "2026-12-02T19:19:31.758499+08:00",
+        "verification": "full SHA-256 readback of every uploaded object",
+        "verified": true,
+        "objects": 25,
+        "uploaded_bytes": 1251561,
+        "duration_seconds": 49.313,
+        "manifest_key": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/归档清单.json",
+        "manifest_sha256": "b8bcedb54735ca734b27616d9e2e24127b0c67e616049a148fd05425931cb2ac",
+        "complete_key": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/analyses/20261202-001/complete.json",
+        "complete_sha256": "c995488713663c6a6ea4be84fcda5c6e2869b2d287b209628baff6b2da9f9381",
+        "source": {
+          "bucket": "limopro",
+          "key": "recordings/limo-pro-01/缝隙测试第二次_7af7ff438cfc4f3889259128413d446a/bag/recording_0000.mcap",
+          "bytes": 61483267,
+          "sha256": "bd515a9fc1e39b38e8ae38260aac0604ccf8e004c3e75d002dcb6d985c36999d"
+        },
+        "raw_mcap_uploaded": false,
+        "original_experiment_manifest_unchanged": true,
+        "original_experiment_complete_unchanged": true
+      }
+    }
+  ]
+}
