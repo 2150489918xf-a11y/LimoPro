@@ -51,6 +51,57 @@
         "original_experiment_manifest_unchanged": true,
         "original_experiment_complete_unchanged": true
       }
+    },
+    {
+      "analysis_id": "20261202-002",
+      "date_china": "2026-12-02",
+      "experiment_name": "缝隙测次",
+      "topic": "DWB候选同分、低速转向与碰撞拒绝",
+      "session_id": "9a3740936c294c568342b7563a889fa3",
+      "bucket": "limopro",
+      "prefix": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/",
+      "report_key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/分析报告.md",
+      "index_key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/README.md",
+      "data_prefix": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/数据/",
+      "figures_prefix": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/图表/",
+      "original_r2_upload_complete": false,
+      "source_note": "Analysis uses both verified MCAP volumes and vehicle metadata; original R2 upload currently has only recording_0000.mcap. Analysis completion does not complete original upload.",
+      "receipt": {
+        "schema_version": 1,
+        "analysis_id": "20261202-002",
+        "session_id": "9a3740936c294c568342b7563a889fa3",
+        "bucket": "limopro",
+        "prefix": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/",
+        "uri": "s3://limopro/recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/",
+        "uploaded_at_china": "2026-12-02T20:44:50.482220+08:00",
+        "verification": "full SHA-256 readback of every uploaded object",
+        "verified": true,
+        "objects": 41,
+        "uploaded_bytes": 2682433,
+        "duration_seconds": 75.516,
+        "manifest_key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/归档清单.json",
+        "manifest_sha256": "2b4c1bc13352515c41a8eb80be640675a93d558a814e103da6cec1f2787b6658",
+        "complete_key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/analyses/20261202-002/complete.json",
+        "complete_sha256": "ef9d45902025d722c2e4582efac13e758c152693204f25abdb1c353b925cbd44",
+        "sources": [
+          {
+            "key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/bag/recording_0000.mcap",
+            "bytes": 348399949,
+            "sha256": "458a453cb69ffc05d44b3dabe399793b63fab8570b1eebe2cfe1c7c2fca43271",
+            "hash_verified_against": "vehicle copy of cloud-manifest.json"
+          },
+          {
+            "key": "recordings/limo-pro-01/缝隙测次_9a3740936c294c568342b7563a889fa3/bag/recording_0001.mcap",
+            "bytes": 75606068,
+            "sha256": "1fa5984243e996216067236e5656b1f4bd198923d415f6d01c0d11ceade1a2d3",
+            "hash_verified_against": "vehicle copy of cloud-manifest.json"
+          }
+        ],
+        "original_r2_upload_complete": false,
+        "original_experiment_objects_written_by_analysis": 0,
+        "raw_mcap_uploaded": false,
+        "reproduction_verified": true
+      }
     }
   ]
 }
