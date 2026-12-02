@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "local_tests_passed": 13,
+  "isolated_websocket_and_action": {
+    "domain": 77,
+    "test_only": true,
+    "checks": {
+      "trigger_schema_queries_do_not_call_broken_rosapi": true,
+      "no_active_task_rejected": true,
+      "exact_uuid_canceled_and_final_confirmed": true,
+      "cancel_rejection_does_not_claim_canceled": true,
+      "multiple_active_tasks_rejected_without_cancel_all": true,
+      "timeout_unknown_then_late_final_canceled": true
+    },
+    "success": true,
+    "received_cancel_uuids": [
+      "4cdf398d68d14ba08341f9c61ed12bb8",
+      "56f2794e88ec43418cf7e29c842f381a",
+      "751adb4597ad49528e5cd942004a8c09",
+      "e77a85d553a24632b2ae2177f9673c27",
+      "0f00df4019ae4d12b1ad2c5bc3e9a917"
+    ],
+    "mock_outcomes": [
+      "canceled",
+      "succeeded",
+      "canceled",
+      "canceled",
+      "canceled"
+    ],
+    "bridge_returncode": 0
+  },
+  "live_interface_check": {
+    "passed": true,
+    "service_type": "std_srvs/srv/Trigger",
+    "snapshot_readable": true,
+    "trigger_request_and_response_schema_readable": true,
+    "unlisted_service_rejected": true,
+    "real_cancel_requested": false
+  },
+  "scope": "unique_current_nav2_goal_any_source",
+  "cancel_all_enabled": false,
+  "raw_cancel_service_exposed": false,
+  "actual_robot_stop_verified": false,
+  "limitations": [
+    "Current task may originate from RViz or another client",
+    "No real cancellation or stopping test performed",
+    "WebSocket viewer has no authentication; current trusted LAN development only"
+  ]
+}

@@ -51,18 +51,46 @@ def goal_pose(message):
     return x, y, z, qx, qy, qz, qw
 
 
+def trigger_typedef(response=False):
+    """Canonical std_srvs/Trigger schema; old rosapi crashes introspecting bool."""
+    return {'type': 'std_srvs/Trigger_Response' if response else 'std_srvs/Trigger_Request',
+            'fieldnames': ['success', 'message'] if response else [],
+            'fieldtypes': ['bool', 'string'] if response else [],
+            'fieldarraylen': [-1, -1] if response else [],
+            'examples': ['False', ''] if response else [],
+            'constnames': [], 'constvalues': []}
+
+
 def bridge_worker(prefix, address, port, allow_goal_pose=False):
     from rosbridge_library.capability import Capability
     from rosbridge_library.capabilities.call_service import CallService
     from rosbridge_library.capabilities.defragmentation import Defragment
     from rosbridge_library.capabilities.subscribe import Subscribe
     from rosbridge_library.rosbridge_protocol import RosbridgeProtocol
+    navigation_cancel = None
 
     class ReadService(CallService):
         def call_service(self, message):
-            if message.get('service') not in READ_SERVICES:
-                self.protocol.log('error', 'Read-only viewer: service is not allowed',
-                                  message.get('id'))
+            cancel_services = {'/ops/navigation/cancel_current', '/ops/navigation/get_cancel_state'}
+            allowed = READ_SERVICES | (cancel_services if allow_goal_pose else set())
+            metadata = {'/rosapi/service_request_details', '/rosapi/service_response_details'}
+            args = message.get('args', {})
+            trigger_metadata = (allow_goal_pose and message.get('service') in metadata and
+                                isinstance(args, dict) and
+                                args.get('type') in ('std_srvs/Trigger', 'std_srvs/srv/Trigger'))
+            if trigger_metadata:
+                self.protocol.send({
+                    'op': 'service_response', 'id': message.get('id'),
+                    'service': message['service'], 'result': True,
+                    'values': {'typedefs': [trigger_typedef(
+                        message['service'].endswith('service_response_details'))]}})
+                return
+            if message.get('service') not in allowed and not trigger_metadata:
+                reason = 'Service is not in the viewer allowlist'
+                self.protocol.log('error', reason, message.get('id'))
+                self.protocol.send({'op': 'service_response', 'id': message.get('id'),
+                                    'service': message.get('service'), 'result': False,
+                                    'values': {'message': reason}})
                 return
             return super().call_service(message)
 
@@ -70,7 +98,11 @@ def bridge_worker(prefix, address, port, allow_goal_pose=False):
         """One exact topic; no generic ROS publishers, service writes or latched goals."""
 
         def __init__(self, protocol):
+            nonlocal navigation_cancel
             super().__init__(protocol)
+            if navigation_cancel is None:
+                from navigation_cancel import NavigationCancel
+                navigation_cancel = NavigationCancel(protocol.node_handle)
             from lifecycle_msgs.srv import GetState
             from geometry_msgs.msg import PoseStamped
             from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy

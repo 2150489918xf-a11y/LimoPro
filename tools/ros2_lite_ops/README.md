@@ -29,7 +29,8 @@ Ctrl+C只停止桥接及其rosapi子进程；未加入开机启动或Nav2启动�
 `readonly_bridge.py`默认只注册订阅和有限rosapi查询。显式启用目标后，只允许精确的
 `/goal_pose`、有限map平面位姿、单位四元数，拒绝latched目标；每次发送前异步查询
 `/bt_navigator/get_state`并要求active，检查其目标订阅已被发现。超时2秒拒绝，消息时间戳
-使用车端当前时间。其他发布、参数写入和服务写入仍拒绝，包括`/cmd_vel`和`/initialpose`。
+使用车端当前时间。其他发布、参数写入和通用服务写入仍拒绝，包括`/cmd_vel`和`/initialpose`。
+显式启用导航后，还开放下述受限的“取消当前导航”服务。
 没有修改上游依赖文件，未开放通用rosbridge写操作。
 
 Lichtblick 3D配置：Display frame=`map`，Publish Type=`Pose (geometry_msgs/PoseStamped)`，
@@ -39,8 +40,26 @@ Topic=`/goal_pose`。点选工具第一次点击位置、第二次点击方向�
 P1受管任务接口，重复目标行为沿用Nav2，不具备P1任务归属和幂等语义。
 
 本入口仅用于当前局域网开发联调，不是完成鉴权、定位质量和完整控制权验收的正式管理器。
-取消、初始位姿仍需下一步按接口单独接入。详细问题与实测见
+初始位姿仍需下一步按接口单独接入。详细问题与实测见
 [Lichtblick实时话题与目标下发排查](../../docs/02-连接与排障/Lichtblick实时话题与目标下发排查.md)。
+
+### 取消当前 Nav2 导航
+
+添加原生 **Service Call** 面板，服务填 `/ops/navigation/cancel_current`，类型为
+`std_srvs/srv/Trigger`，Request填 `{}`，点击Call调用。建议面板标题设为“取消当前Nav2导航”。
+状态可通过Raw Messages订阅 `/ops/navigation/cancel_state`，或Service Call查询
+`/ops/navigation/get_cancel_state`（同样是Trigger、请求`{}`）。
+
+服务只选择 `/navigate_to_pose/_action/status` 中唯一的活动UUID，再向内部取消服务发
+**非零明确UUID、零stamp**的请求。没有任务则返回失败，有多个活动任务则拒绝；不开放cancel-all
+或原始取消服务给网页。取消应答与最终结束分开：`cancel_requested` →
+`cancel_acknowledged`只表示受理，`goal_canceled`/最终status=5才表示已取消；status=4/6则
+分别记录为成功/失败。5秒无应答记录unknown，不伪报取消，晚到终态仍可确认。
+
+**该按钮的范围是当前Nav2任务，不区分来自本网页、RViz或其他客户端。** 话题入口本身不保留
+目标来源，因此它不声称具有P1受管适配器的任务归属。浏览器刷新/断连不会自动取消任务。
+标准Trigger结构在包装器内提供，绕开旧rosapi解析bool字段时退出的问题；未修改官方依赖文件。
+验证见[取消导航记录](../../docs/02-连接与排障/Lichtblick取消当前导航验证记录.md)。
 
 ## 准备固定版本
 
