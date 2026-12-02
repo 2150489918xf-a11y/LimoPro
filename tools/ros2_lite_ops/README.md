@@ -2,10 +2,45 @@
 
 实施基线见[完整设计](../../docs/01-项目与开发/ros2-lite-ops轻量运维与数据分析设计方案.md)。
 本目录当前交付 P0：固定版本的 Lichtblick 获取与只读静态托管，不是正式设备控制 API。
-没有 ROS 发布、服务启停、自动上传或车端开机修改。
+静态HTTP服务没有 ROS 发布、服务启停、自动上传或车端开机修改。实时桥接独立运行，见下文。
 
 P1任务适配原型位于[limo_ops](../../ros2/src/limo_ros2/limo_ops/README.md)。它只在域77与模拟
 Action Server运行，独立于此只读HTTP服务；没有把控制API悄悄加到8088端口。
+
+## Foxy 实时查看与直接发送目标
+
+网页加载成功与ROS数据接通是两件事。当前LIMO的网页在电脑 `127.0.0.1:8088/viz/`，
+选择 **Rosbridge** 连接小车 `ws://192.168.137.207:9090`；不要选Foxglove WebSocket。
+Foxy依赖复用此前校验并解压在车端验证目录的官方rosbridge/rosapi 1.3.1，不改系统安装。
+
+车端启动（该脚本路径可随仓库位置变化，内部依赖路径是这台LIMO的验证目录）：
+
+```bash
+# 默认只读
+bash scripts/start-limo-readonly-view.sh 192.168.137.207
+# 明确允许目标下发，仅/goal_pose
+bash scripts/start-limo-readonly-view.sh 192.168.137.207 --allow-goal-pose
+```
+
+当前修复部署副本：`/home/agilex/limo_records_validation/live-view-20261202/`。
+脚本设置与导航相同的ROS域2/CycloneDDS环境，只绑定指定的车端接口IP。
+Ctrl+C只停止桥接及其rosapi子进程；未加入开机启动或Nav2启动文件。
+
+`readonly_bridge.py`默认只注册订阅和有限rosapi查询。显式启用目标后，只允许精确的
+`/goal_pose`、有限map平面位姿、单位四元数，拒绝latched目标；每次发送前异步查询
+`/bt_navigator/get_state`并要求active，检查其目标订阅已被发现。超时2秒拒绝，消息时间戳
+使用车端当前时间。其他发布、参数写入和服务写入仍拒绝，包括`/cmd_vel`和`/initialpose`。
+没有修改上游依赖文件，未开放通用rosbridge写操作。
+
+Lichtblick 3D配置：Display frame=`map`，Publish Type=`Pose (geometry_msgs/PoseStamped)`，
+Topic=`/goal_pose`。点选工具第一次点击位置、第二次点击方向后发送；箭头预览不等于已转发。
+桥接日志中的`Forwarded /goal_pose ...`只表示发布成功，Nav2是否接受与最终结果应查看
+`/navigate_to_pose/_action/status`和导航日志。当前Nav2内置话题入口会自行发送Action；它不是
+P1受管任务接口，重复目标行为沿用Nav2，不具备P1任务归属和幂等语义。
+
+本入口仅用于当前局域网开发联调，不是完成鉴权、定位质量和完整控制权验收的正式管理器。
+取消、初始位姿仍需下一步按接口单独接入。详细问题与实测见
+[Lichtblick实时话题与目标下发排查](../../docs/02-连接与排障/Lichtblick实时话题与目标下发排查.md)。
 
 ## 准备固定版本
 

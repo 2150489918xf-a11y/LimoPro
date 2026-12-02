@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "local_tests_passed": 10,
+  "isolated_client": {
+    "statuses": {
+      "denied-topic": "Only non-latched /goal_pose publishing is enabled",
+      "denied-latch": "Only non-latched /goal_pose publishing is enabled",
+      "denied-frame": "Goal frame_id must be map",
+      "active-goal": "Forwarded /goal_pose x=1.0 y=2.0; watch Nav2 action status for acceptance/result",
+      "inactive-goal": "Goal was not forwarded: bt_navigator is not active: inactive",
+      "timeout-goal": "Nav2 state check timed out; goal was not forwarded"
+    },
+    "observed_goals": 1,
+    "passed": true
+  },
+  "isolated_ros_fixture": {
+    "domain": 77,
+    "test_only": true,
+    "goals": [
+      {
+        "x": 1.0,
+        "y": 2.0,
+        "frame_id": "map"
+      }
+    ],
+    "state_requests": 3,
+    "bridge_returncode": 0
+  },
+  "live_read_and_invalid_goal_check": {
+    "topics": 64,
+    "status_messages": 3,
+    "rejected_invalid_goal": true,
+    "valid_live_goal_sent_by_test": false
+  },
+  "deployment": {
+    "domain": 2,
+    "websocket": "ws://192.168.137.207:9090",
+    "allow_goal_pose": true,
+    "nav2_restarted": false,
+    "valid_real_goal_sent_by_agent": false,
+    "full_managed_navigation_acceptance": false
+  },
+  "limitations": [
+    "No actual navigation goal sent by this validation",
+    "Initial pose and cancel services remain unavailable through this wrapper",
+    "Direct goal topic follows existing Nav2 preemption behavior",
+    "Old rosbridge mixed JSON and CBOR-raw subscriptions are not fixed"
+  ]
+}
