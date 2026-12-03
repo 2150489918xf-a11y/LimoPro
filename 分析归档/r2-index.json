@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "authoritative_storage": "Cloudflare R2",
+  "authoritative_storage": "Baidu Netdisk",
   "policy": {
     "git_tracks": [
       "README.md",
       ".gitignore",
-      "r2-index.json"
+      "r2-index.json",
+      "baidu-index.json"
     ],
     "local_analysis_directories": "ignored cache only",
     "raw_mcap": "reference original experiment object; do not upload another copy with analysis",
@@ -135,5 +136,8 @@
         "original_robot_files_deleted": false
       }
     }
-  ]
+  ],
+  "historical_storage": "Cloudflare R2",
+  "historical_receipts_only": true,
+  "current_index": "baidu-index.json"
 }
