@@ -1,209 +1,263 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "layout_version": 2,
   "authoritative_storage": "Baidu Netdisk",
   "remote_root": "/LIMO实验数据",
-  "updated_at_china": "2026-12-03T15:09:27.399626+08:00",
+  "updated_at_china": "2026-12-03T15:33:58.663948+08:00",
   "policy": {
-    "git_tracks": [
-      "README.md",
-      ".gitignore",
-      "baidu-index.json",
-      "r2-index.json (historical)"
-    ],
-    "local_analysis_directories": "ignored cache only",
-    "raw_recordings": "one canonical recording directory; analyses reference original files",
-    "completion": "full SHA-256 and byte-count download verification; completion marker uploaded last",
-    "source_deletion": "not performed; requires explicit user authorization",
-    "current_vehicle_recorder": "legacy R2 uploader unchanged; save locally and use SOP-002 for Baidu upload"
+    "experiment_directory": "experiments/<device>/<category>/<experiment>",
+    "raw_data": "one shared raw/ directory per experiment; never copied into each analysis",
+    "analysis": "analyses/<analysis_id>/ holds report, data, figures and reproduction scripts together",
+    "upload_units": "closed raw/ directory and each closed analyses/<id>/ directory uploaded independently",
+    "git_tracks": "SOPs, scripts and small indexes only",
+    "source_preservation": "robot/local/R2 originals unchanged; redundant cloud ZIP containers recycled after verified extraction",
+    "vehicle_recorder": "legacy R2 upload unchanged; save locally then follow SOP-002"
   },
-  "migration": {
-    "receipt": {
-      "schema_version": 1,
+  "current_layout_receipt": {
+    "schema_version": 2,
+    "migration_id": "20261203-002",
+    "completed_at_china": "2026-12-03T15:33:58.663948+08:00",
+    "layout_version": 2,
+    "manifest_path": "/LIMO实验数据/_migrations/20261203-002/manifest.json",
+    "manifest_sha256": "51375b2ef288f9d59feac44ada3ef7ae7e7f3116950be5f455df4416628c6e30",
+    "plan_path": "/LIMO实验数据/_migrations/20261203-002/layout-plan.json",
+    "plan_sha256": "56016c6ccf8dbcb77ebb2a92e3b57e2a0c6efbdb50dcc3f907820d4dd3168ffa",
+    "all_payload_sha256_readback_verified": true,
+    "verified_payload_files": 148,
+    "canonical_files": 127,
+    "canonical_bytes": 641449185,
+    "navigation_experiments": 7,
+    "turn_sessions": 10,
+    "turn_trials": 67,
+    "analysis_directories": 4,
+    "recycled_redundant_containers": 3,
+    "robot_local_r2_sources_deleted": false,
+    "complete_path": "/LIMO实验数据/_migrations/20261203-002/complete.json",
+    "complete_sha256": "60c589a0c5945a9f076665707e597f483cd9d47cb92a38531741e3a5e1272db6",
+    "verified": true
+  },
+  "migration_history": [
+    {
       "migration_id": "20261203-001",
-      "completed_at_china": "2026-12-03T15:09:27.399626+08:00",
-      "manifest_path": "/LIMO实验数据/_migrations/20261203-001/manifest.json",
-      "manifest_sha256": "7cf78b2ecc66c8546a71b2c0c5553b1833795412fb32c8f6a0896796818e5d99",
-      "payload_objects": 41,
-      "all_payloads_sha256_verified": true,
-      "recordings": 7,
-      "turn_sessions": 10,
-      "turn_trials": 67,
-      "navigation_analyses": 2,
-      "source_objects_deleted": false,
-      "destination_root": "/LIMO实验数据",
-      "objects_including_manifests_and_marker": 44,
-      "total_uploaded_bytes": 623900520,
-      "complete_path": "/LIMO实验数据/_migrations/20261203-001/complete.json",
-      "complete_sha256": "7c993a6e7a62dbd4250b43e545b395cd9d10b47cedd5fc4841fc1a7ad7be3312",
-      "verified": true,
-      "duration_seconds": 341.125
+      "receipt": {
+        "schema_version": 1,
+        "migration_id": "20261203-001",
+        "completed_at_china": "2026-12-03T15:09:27.399626+08:00",
+        "manifest_path": "/LIMO实验数据/_migrations/20261203-001/manifest.json",
+        "manifest_sha256": "7cf78b2ecc66c8546a71b2c0c5553b1833795412fb32c8f6a0896796818e5d99",
+        "payload_objects": 41,
+        "all_payloads_sha256_verified": true,
+        "recordings": 7,
+        "turn_sessions": 10,
+        "turn_trials": 67,
+        "navigation_analyses": 2,
+        "source_objects_deleted": false,
+        "destination_root": "/LIMO实验数据",
+        "objects_including_manifests_and_marker": 44,
+        "total_uploaded_bytes": 623900520,
+        "complete_path": "/LIMO实验数据/_migrations/20261203-001/complete.json",
+        "complete_sha256": "7c993a6e7a62dbd4250b43e545b395cd9d10b47cedd5fc4841fc1a7ad7be3312",
+        "verified": true,
+        "duration_seconds": 341.125
+      },
+      "paths_are_historical": true
     },
-    "vehicle_source_manifest": "/LIMO实验数据/_migrations/20261203-001/vehicle-recording-manifest.json",
-    "vehicle_source_files_verified": 314,
-    "packages_verified_against_source_inventory": true
-  },
+    {
+      "migration_id": "20261203-002",
+      "receipt": {
+        "schema_version": 2,
+        "migration_id": "20261203-002",
+        "completed_at_china": "2026-12-03T15:33:58.663948+08:00",
+        "layout_version": 2,
+        "manifest_path": "/LIMO实验数据/_migrations/20261203-002/manifest.json",
+        "manifest_sha256": "51375b2ef288f9d59feac44ada3ef7ae7e7f3116950be5f455df4416628c6e30",
+        "plan_path": "/LIMO实验数据/_migrations/20261203-002/layout-plan.json",
+        "plan_sha256": "56016c6ccf8dbcb77ebb2a92e3b57e2a0c6efbdb50dcc3f907820d4dd3168ffa",
+        "all_payload_sha256_readback_verified": true,
+        "verified_payload_files": 148,
+        "canonical_files": 127,
+        "canonical_bytes": 641449185,
+        "navigation_experiments": 7,
+        "turn_sessions": 10,
+        "turn_trials": 67,
+        "analysis_directories": 4,
+        "recycled_redundant_containers": 3,
+        "robot_local_r2_sources_deleted": false,
+        "complete_path": "/LIMO实验数据/_migrations/20261203-002/complete.json",
+        "complete_sha256": "60c589a0c5945a9f076665707e597f483cd9d47cb92a38531741e3a5e1272db6",
+        "verified": true
+      }
+    }
+  ],
   "recordings": [
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_11-17-06_第一次测试_8c8744b3",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3",
       "session_id": "8c8744b39112416591ebfbcbde8468d5",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-11-30_11-17-06_第一次测试_8c8744b3",
       "source_file_count": 41,
       "source_bytes": 18969064,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_11-17-06_第一次测试_8c8744b3/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3/raw/source_manifest.json",
         "bytes": 7289,
         "sha256": "94564551130943002b8f25588c0438c280f2894ebaf2fe7b197b5009caa16bdf"
       },
       "format": "sqlite3",
       "mcap_volumes": [],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_11-17-06_第一次测试_8c8744b3/session_package.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3/raw/session_package.zip",
         "bytes": 7260378,
         "sha256": "646dfcf3dba21735648022f7d85a01476aba2de336abeac3efaf17c17a04c79a"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_13-57-38_第二次测试_149e69d3",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3",
       "session_id": "149e69d384ec4ea4bba909cc0ba69fa7",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-11-30_13-57-38_第二次测试_149e69d3",
       "source_file_count": 41,
       "source_bytes": 166415132,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_13-57-38_第二次测试_149e69d3/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3/raw/source_manifest.json",
         "bytes": 7293,
         "sha256": "cda49d56b115921ea54f2d45084581ae73a3db9812e41694a337f2a8ec37a6c7"
       },
       "format": "sqlite3",
       "mcap_volumes": [],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-11-30_13-57-38_第二次测试_149e69d3/session_package.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3/raw/session_package.zip",
         "bytes": 65062887,
         "sha256": "b3eba6eb11e194113c05fb4747caed897d09b1f23ee15bcf30dd45086d61f777"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341",
       "session_id": "5aff3341a8d642b6a523f0a0d40a8fdb",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341",
       "source_file_count": 48,
       "source_bytes": 27162179,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/raw/source_manifest.json",
         "bytes": 8451,
         "sha256": "834ee5e04916493a26d4f4b1fd2e2f4853be4b53e9e9afb1bcba0ff48fbe7d62"
       },
       "format": "sqlite3",
       "mcap_volumes": [],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/session_package.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/raw/session_package.zip",
         "bytes": 9907841,
         "sha256": "23335ca2a36dbda6ca73b7a94563859bcbbf3fc434660a1a31ca3b8391c11238"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_15-20-28_test_65b85cdc",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc",
       "session_id": "65b85cdc338041b681aab2f0b0d12d6d",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-12-02_15-20-28_test_65b85cdc",
       "source_file_count": 44,
       "source_bytes": 2799310,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_15-20-28_test_65b85cdc/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc/raw/source_manifest.json",
         "bytes": 7714,
         "sha256": "a19865e886279e2613c57cf882ad7e79bde677634e668aab8cdac1514a8470ba"
       },
       "format": "mcap",
       "mcap_volumes": [
         {
-          "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_15-20-28_test_65b85cdc/bag/recording_0000.mcap",
+          "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc/raw/bag/recording_0000.mcap",
           "bytes": 1924538,
           "sha256": "c1a3b3c4ef6d7b6a2fb855afd0b3b7bba8110c45aed97037e57743362c5da0a8"
         }
       ],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_15-20-28_test_65b85cdc/metadata.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc/raw/metadata.zip",
         "bytes": 58638,
         "sha256": "217ab4709571598f29c4ae9ded3d7411590b282ee1344b1e479fbf2371831bab"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_16-29-58_过缝隙测试_76356aae",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae",
       "session_id": "76356aae067344e09d011c542f177a30",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-12-02_16-29-58_过缝隙测试_76356aae",
       "source_file_count": 46,
       "source_bytes": 39443451,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_16-29-58_过缝隙测试_76356aae/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae/raw/source_manifest.json",
         "bytes": 8067,
         "sha256": "f07a40d8a2c7843ef22a1a5b20e845053993c9cb1ce39786b0d308f573e6cbbe"
       },
       "format": "mcap",
       "mcap_volumes": [
         {
-          "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_16-29-58_过缝隙测试_76356aae/bag/recording_0000.mcap",
+          "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae/raw/bag/recording_0000.mcap",
           "bytes": 38545173,
           "sha256": "7950dc45f8ab7234dcafb22a20f2e5d2c698e9a03050c1fc8e3e2efc7225da60"
         }
       ],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_16-29-58_过缝隙测试_76356aae/metadata.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae/raw/metadata.zip",
         "bytes": 73484,
         "sha256": "5b5e38125b9f43c1505ec785aef68088d59eba056a8654ce321b778d2d7d2ac2"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43",
       "session_id": "7af7ff438cfc4f3889259128413d446a",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43",
       "source_file_count": 46,
       "source_bytes": 62592634,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw/source_manifest.json",
         "bytes": 8080,
         "sha256": "04292a41e5223dbec26f80ed5109642debba54c86f8f65173663438bfd30a054"
       },
       "format": "mcap",
       "mcap_volumes": [
         {
-          "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/bag/recording_0000.mcap",
+          "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw/bag/recording_0000.mcap",
           "bytes": 61483267,
           "sha256": "bd515a9fc1e39b38e8ae38260aac0604ccf8e004c3e75d002dcb6d985c36999d"
         }
       ],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/metadata.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw/metadata.zip",
         "bytes": 91038,
         "sha256": "9036a39739dba7d703a348cdff3572cd7fb15c604ec0ba12f3cfe00a3743cf3a"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw"
     },
     {
-      "directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093",
       "session_id": "9a3740936c294c568342b7563a889fa3",
       "vehicle_directory": "/home/agilex/limo_records/saved/2026-12-02_20-01-12_缝隙测次_9a374093",
       "source_file_count": 48,
       "source_bytes": 424935702,
       "source_manifest": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093/source_manifest.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw/source_manifest.json",
         "bytes": 8394,
         "sha256": "3151551e72c332589cedda3d9843153d496a5853bb7047e425c79dfd655fe2fa"
       },
       "format": "mcap",
       "mcap_volumes": [
         {
-          "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093/bag/recording_0000.mcap",
+          "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw/bag/recording_0000.mcap",
           "bytes": 348399949,
           "sha256": "458a453cb69ffc05d44b3dabe399793b63fab8570b1eebe2cfe1c7c2fca43271"
         },
         {
-          "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093/bag/recording_0001.mcap",
+          "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw/bag/recording_0001.mcap",
           "bytes": 75606068,
           "sha256": "1fa5984243e996216067236e5656b1f4bd198923d415f6d01c0d11ceade1a2d3"
         }
       ],
       "attachment_package": {
-        "path": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093/metadata.zip",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw/metadata.zip",
         "bytes": 78497,
         "sha256": "61f44d03d3a93256fb96e72f505bcf81551357897c37211d12ec11427856963a"
-      }
+      },
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw"
     }
   ],
   "analyses": [
@@ -212,61 +266,183 @@
       "session_id": "7af7ff438cfc4f3889259128413d446a",
       "experiment_name": "缝隙测试第二次",
       "topic": "零前进速度、极慢转向与导航卡顿",
-      "directory": "/LIMO实验数据/analyses/20261202-001",
+      "category": "navigation",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001",
       "report": {
-        "path": "/LIMO实验数据/analyses/20261202-001/分析报告.md",
-        "bytes": 9745,
-        "sha256": "efa04a1e5cb4ea37102f21bfc01d7b7668dfcab2a5cc2069aef96b1bd4d2e9ca"
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001/分析报告.md",
+        "bytes": 9936,
+        "sha256": "55e9c0e723d58de4c503266c49692aed2146e2e8bac268d898be2143bd1b19c5"
       },
-      "package": {
-        "path": "/LIMO实验数据/analyses/20261202-001/analysis_package.zip",
-        "bytes": 925048,
-        "sha256": "7a2a3e9fb6ef87335ffe3d229d830cdd28d62f97d0029762577bbafb280c731f"
+      "data_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001/数据",
+      "figures_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001/图表",
+      "scripts_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001/复现脚本",
+      "current_source_map": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001/来源.json",
+        "bytes": 578,
+        "sha256": "cf4893e67048bf25f457761f2c643593c0c97a39b674bffa0b55f90c94301332"
       },
-      "source_recording_directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43"
+      "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43",
+      "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw"
     },
     {
       "analysis_id": "20261202-002",
       "session_id": "9a3740936c294c568342b7563a889fa3",
       "experiment_name": "缝隙测次",
       "topic": "DWB候选同分、低速转向与碰撞拒绝",
-      "directory": "/LIMO实验数据/analyses/20261202-002",
+      "category": "navigation",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002",
       "report": {
-        "path": "/LIMO实验数据/analyses/20261202-002/分析报告.md",
-        "bytes": 13865,
-        "sha256": "a7cb27d31edea835217265be6ccfdac4fc4100ce2f69d7442ddac8b8e9f9cc3d"
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002/分析报告.md",
+        "bytes": 14023,
+        "sha256": "9401db59affc2602142521931d84fd19e26b5513ea49451e1f1443bee18c05d3"
       },
-      "package": {
-        "path": "/LIMO实验数据/analyses/20261202-002/analysis_package.zip",
-        "bytes": 1129869,
-        "sha256": "5677c0e0779b3bfdd5033e3c1f922d699323643dfea86619ad9cb5cdd5675bba"
+      "data_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002/数据",
+      "figures_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002/图表",
+      "scripts_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002/复现脚本",
+      "current_source_map": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002/来源.json",
+        "bytes": 822,
+        "sha256": "e6605941cea3e2c2750b677e700071ae191f8bb76bb9ea5893d608e1bfe21168"
       },
-      "source_recording_directory": "/LIMO实验数据/recordings/limo-pro-01/2026-12-02_20-01-12_缝隙测次_9a374093"
+      "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093",
+      "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw"
+    },
+    {
+      "analysis_id": "20261202-001_手动初测",
+      "category": "turn-calibration",
+      "topic": "低速转向手动初测，16档",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测",
+      "report": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测/分析报告.md",
+        "bytes": 4003,
+        "sha256": "2c2e68c58495c6c84998e9e48b54473eb015c77809821f7b0fc42b9c8eaa96ba"
+      },
+      "data_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测/数据",
+      "figures_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测/图表",
+      "scripts_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测/复现脚本",
+      "current_source_map": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测/来源.json",
+        "bytes": 299,
+        "sha256": "a43e83228f7b4efc51ec237e49e33de707ff17c4a10cde5c50275aa2fe519b86"
+      },
+      "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001",
+      "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw"
+    },
+    {
+      "analysis_id": "20261202-002_自动复核",
+      "category": "turn-calibration",
+      "topic": "自动转向复核，48档",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核",
+      "report": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核/分析报告.md",
+        "bytes": 5565,
+        "sha256": "d6555c835b4eebb702c8accf0d0ce28655e5d80f542415f363e27559ba0c4d3d"
+      },
+      "data_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核/数据",
+      "figures_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核/图表",
+      "scripts_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核/复现脚本",
+      "current_source_map": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核/来源.json",
+        "bytes": 264,
+        "sha256": "bbcecf0c0b5414c4c9f3ea99305be66aac0d120a6f29f8fe3b1d7dcc62a51d6d"
+      },
+      "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001",
+      "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw"
     }
   ],
   "experiments": [
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "8c8744b39112416591ebfbcbde8468d5",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_11-17-06_第一次测试_8c8744b3/raw",
+      "analysis_directories": []
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "149e69d384ec4ea4bba909cc0ba69fa7",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-11-30_13-57-38_第二次测试_149e69d3/raw",
+      "analysis_directories": []
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "5aff3341a8d642b6a523f0a0d40a8fdb",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_12-50-05_ops-deployment-check-20261202_5aff3341/raw",
+      "analysis_directories": []
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "65b85cdc338041b681aab2f0b0d12d6d",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_15-20-28_test_65b85cdc/raw",
+      "analysis_directories": []
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "76356aae067344e09d011c542f177a30",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_16-29-58_过缝隙测试_76356aae/raw",
+      "analysis_directories": []
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "7af7ff438cfc4f3889259128413d446a",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/raw",
+      "analysis_directories": [
+        "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_17-03-46_缝隙测试第二次_7af7ff43/analyses/20261202-001"
+      ]
+    },
+    {
+      "category": "navigation",
+      "device": "limo-pro-01",
+      "session_id": "9a3740936c294c568342b7563a889fa3",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/raw",
+      "analysis_directories": [
+        "/LIMO实验数据/experiments/limo-pro-01/navigation/2026-12-02_20-01-12_缝隙测次_9a374093/analyses/20261202-002"
+      ]
+    },
     {
       "experiment_id": "20261202-turn-001",
       "category": "turn-calibration",
       "device": "limo-pro-01",
       "directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw",
       "sessions": 10,
       "trials": 67,
-      "package": {
-        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/experiment_package.zip",
-        "bytes": 13070826,
-        "sha256": "aef556ec69237caaf060320fcb15f4f4ebb8008848e2f5aea1ddb56ea44b7a4d"
+      "raw_archive": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw/sessions.zip",
+        "bytes": 7708635,
+        "sha256": "4c7c19b2d5d07b3499e9c116c8c6b2c1e6ccaad1071f843c1fb59f8ebdd049ec"
       },
-      "report": {
-        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/自动转向复核报告.md",
-        "bytes": 5297,
-        "sha256": "dc7939d20b345189783f674a91c8661af2efc2e631898714e6928dbef6063ce0"
+      "source_manifest": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw/source_manifest.json",
+        "bytes": 3907,
+        "sha256": "645a75891cf3e768bc76c352e0df7408f00f790004aa49925ad4d821171d49f7"
       },
       "source_info": {
-        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/source_info.json",
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw/source_info.json",
         "bytes": 9815,
         "sha256": "1665bbf844f80625e8b0a67f42513ed89cf8b02168a018236b85714c64f4153e"
-      }
+      },
+      "trial_index": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/trial_index.json",
+        "bytes": 150439,
+        "sha256": "df40c6cec69aaa16d851a7a90bf675f681a5a04df938218e052e7a4593cce162"
+      },
+      "analysis_directories": [
+        "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测",
+        "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核"
+      ]
     }
   ],
   "tools_directory": "/LIMO实验数据/tools/calibration",
