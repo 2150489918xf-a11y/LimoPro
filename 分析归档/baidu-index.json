@@ -3,7 +3,7 @@
   "layout_version": 2,
   "authoritative_storage": "Baidu Netdisk",
   "remote_root": "/LIMO实验数据",
-  "updated_at_china": "2026-12-03T15:33:58.663948+08:00",
+  "updated_at_china": "2026-12-03T17:01:38.407951+08:00",
   "policy": {
     "experiment_directory": "experiments/<device>/<category>/<experiment>",
     "raw_data": "one shared raw/ directory per experiment; never copied into each analysis",
@@ -348,6 +348,63 @@
       },
       "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001",
       "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/raw"
+    },
+    {
+      "analysis_id": "20261203-001",
+      "category": "linear-calibration",
+      "topic": "30档低速平移响应与稳定性；前后方向分别筛选",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001",
+      "source_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001",
+      "source_raw_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw",
+      "primary_session": "linear-auto-20261203-163906-4b1a12",
+      "primary_trials": 30,
+      "pilot_comparison_trials": 2,
+      "completed_trials": 30,
+      "wheel_screen_pass_trials": 29,
+      "failed_trials": [
+        20
+      ],
+      "report": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/分析报告.md",
+        "bytes": 6177,
+        "sha256": "999ad97c33aced0820b8d948d216012d37164bfacc168d96e4bb40f9e17b5b12"
+      },
+      "current_source_map": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/来源.json",
+        "bytes": 940,
+        "sha256": "945f9e9bc26f6bbfa1a21b7cecdbb527dbf269ba26a38abc73b76a59ec0da543"
+      },
+      "data_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/数据",
+      "figures_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/图表",
+      "scripts_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/复现脚本",
+      "wheel_only_candidates_m_s": {
+        "forward": 0.01,
+        "reverse": 0.02
+      },
+      "shared_validation_candidate_m_s": 0.02,
+      "independent_body_velocity_verified": false,
+      "minimum_forward_boundary_identified": false,
+      "source_checks_and_reproduction_verified": true,
+      "figures": 4,
+      "aligned_command_rows": 5402,
+      "raw_odom_rows": 15166,
+      "archive_receipt": {
+        "remote_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001",
+        "completed_at_china": "2026-12-03T17:01:38.407951+08:00",
+        "payload_objects": 23,
+        "payload_bytes": 6894888,
+        "all_sha256_verified": true,
+        "manifest": {
+          "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/.archive-manifest.json",
+          "bytes": 4077,
+          "sha256": "fae47e8d84ceabef097b43e76cecaf8f774beeb8caa0c9c655db08460bb20093"
+        },
+        "complete": {
+          "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001/.archive-complete.json",
+          "bytes": 455,
+          "sha256": "e5f4e4f19f701b40ad4dcfc5f8b2986d2117da4d4371112799e9158eb59621ad"
+        }
+      }
     }
   ],
   "experiments": [
@@ -443,9 +500,83 @@
         "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-001_手动初测",
         "/LIMO实验数据/experiments/limo-pro-01/turn-calibration/20261202-001/analyses/20261202-002_自动复核"
       ]
+    },
+    {
+      "experiment_id": "20261203-001",
+      "date_china": "2026-12-03",
+      "category": "linear-calibration",
+      "device": "limo-pro-01",
+      "directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001",
+      "raw_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw",
+      "sessions": 6,
+      "motion_sessions": 2,
+      "precheck_sessions": 4,
+      "primary_trials": 30,
+      "pilot_trials": 2,
+      "total_motion_trials": 32,
+      "primary_session": "linear-auto-20261203-163906-4b1a12",
+      "pilot_session": "linear-20261203-160753-816dc4",
+      "source_files": 21,
+      "all_source_files_sha256_verified": true,
+      "raw_archive": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw/sessions.zip",
+        "bytes": 7514103,
+        "sha256": "d89a0717e9cf8691221c2d1f5bff59433a1a142f7519f67520f9c9d8f558f921"
+      },
+      "source_manifest": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw/source_manifest.json",
+        "bytes": 9461,
+        "sha256": "4c8a9bc1d59dfd9e7cf34de36a27d755997b1dbf61bc0aea6608b637b2c7a8f1"
+      },
+      "readme": {
+        "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/README.md",
+        "bytes": 984,
+        "sha256": "d338682ee33fea0456264135338ffb7dddc1cdddfd5eccabf02b924ac68526ed"
+      },
+      "analysis_directories": [
+        "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/analyses/20261203-001"
+      ],
+      "raw_archive_receipt": {
+        "remote_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw",
+        "completed_at_china": "2026-12-03T17:00:46.618847+08:00",
+        "payload_objects": 5,
+        "payload_bytes": 7562608,
+        "all_sha256_verified": true,
+        "manifest": {
+          "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw/.archive-manifest.json",
+          "bytes": 1071,
+          "sha256": "156fe4a10d900fce203d66db41fcb83c19b9fc0389ed2c6bcc354b98beaeee39"
+        },
+        "complete": {
+          "path": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/raw/.archive-complete.json",
+          "bytes": 436,
+          "sha256": "2f12c65e6d838e0801408f19da502ebd498937e8328f44b20f7d5203181b26ed"
+        }
+      },
+      "independent_body_velocity_verified": false,
+      "external_displacement_instrument_available": false,
+      "nav2_parameters_modified": false,
+      "source_files_deleted": false
     }
   ],
   "tools_directory": "/LIMO实验数据/tools/calibration",
   "historical_storage_index": "r2-index.json",
-  "sop": "../SOP/SOP-002_百度网盘实验归档.md"
+  "sop": "../SOP/SOP-002_百度网盘实验归档.md",
+  "latest_archive_receipt": {
+    "experiment_id": "20261203-001",
+    "analysis_id": "20261203-001",
+    "remote_experiment_directory": "/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001",
+    "verified": true,
+    "payload_objects": 29,
+    "total_objects_including_manifests": 33,
+    "total_uploaded_bytes": 14464519,
+    "sessions": 6,
+    "motion_sessions": 2,
+    "primary_trials": 30,
+    "pilot_trials": 2,
+    "primary_pass_trials": 29,
+    "independent_body_velocity_verified": false,
+    "nav2_parameters_modified": false,
+    "source_files_deleted": false
+  }
 }

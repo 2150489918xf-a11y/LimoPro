@@ -22,13 +22,17 @@ LIMO实验数据/
 │   │       ├── 图表/
 │   │       ├── 原始数据/              # 分析引用、参数及源码证据，不含重复 MCAP
 │   │       └── 复现脚本/
-│   └── turn-calibration/20261202-001/
-│       ├── README.md、trial_index.json
-│       ├── raw/sessions.zip、source_manifest.json、source_info.json
-│       ├── raw/recorded-scripts/
-│       └── analyses/
-│           ├── 20261202-001_手动初测/ # 报告、数据、图表、来源及复现脚本
-│           └── 20261202-002_自动复核/
+│   ├── turn-calibration/20261202-001/
+│   │   ├── README.md、trial_index.json
+│   │   ├── raw/sessions.zip、source_manifest.json、source_info.json
+│   │   ├── raw/recorded-scripts/
+│   │   └── analyses/
+│   │       ├── 20261202-001_手动初测/ # 报告、数据、图表、来源及复现脚本
+│   │       └── 20261202-002_自动复核/
+│   └── linear-calibration/20261203-001/
+│       ├── README.md
+│       ├── raw/sessions.zip、source_manifest.json、recorded-scripts/
+│       └── analyses/20261203-001/  # 报告、8份CSV、4张图表与复现脚本
 ├── tools/calibration/
 └── _migrations/<迁移编号>/            # 历史清单、旧说明、路径对应关系及完成标记
 ```
@@ -49,7 +53,7 @@ LIMO实验数据/
 | `2026-12-02_17-03-46_缝隙测试第二次_7af7ff43` | MCAP，1 分卷及附件 | 本实验 `analyses/20261202-001/` |
 | `2026-12-02_20-01-12_缝隙测次_9a374093` | MCAP，2 分卷及附件 | 本实验 `analyses/20261202-002/` |
 
-转向实验位于 `experiments/limo-pro-01/turn-calibration/20261202-001/`，包含 10 个会话、67 档试验；手动初测和自动复核各有独立分析目录。后续平移实验使用 `experiments/limo-pro-01/linear-calibration/<编号>/`，目前没有新增平移实测数据。
+转向实验位于 `experiments/limo-pro-01/turn-calibration/20261202-001/`，包含 10 个会话、67 档试验；手动初测和自动复核各有独立分析目录。平移实验现已归档在 `experiments/limo-pro-01/linear-calibration/20261203-001/`；后续新实验继续使用该类别的新编号。
 
 ## 校验与历史
 
@@ -58,6 +62,16 @@ LIMO实验数据/
 原始录制通过网盘服务端移动，未重复上传大体积 MCAP。两份旧分析 ZIP 和一份旧转向整包 ZIP 在展开内容全部校验成功后移入网盘回收站；旧的空 `recordings/`、`analyses/` 根目录已清理。车辆、本地和 R2 源资料未修改或删除。
 
 本次清单和完成标记在网盘 `_migrations/20261203-002/`；旧版清单及完成标记继续保留，里面的路径代表当时位置，当前路径以 `baidu-index.json` 和本次清单为准。[r2-index.json](r2-index.json) 仅为历史来源。
+
+## 平移分析 20261203-001
+
+网盘位置：`/LIMO实验数据/experiments/limo-pro-01/linear-calibration/20261203-001/`。先读实验README，再进入本实验的`analyses/20261203-001/分析报告.md`；CSV、图表与复现脚本都在同一个分析目录中，原始采样共享raw/。
+
+范围：6个会话，含4次预检查、2档往返试测和30档主测试；21个来源文件与车端大小、SHA-256一致。主测试30档完成、29档通过，唯一失败是第20档后退0.01 m/s末段稳定性。前进轮侧候选0.01 m/s、后退0.02 m/s，统一验证候选0.02 m/s。
+
+产物包括8份CSV、4张图表、结构化结论与离线复现脚本；5,402行指令对齐、15,166行原始轮速。第二次离线运行的20个生成文件逐字节一致。原始与分析两个上传单元均完整回读SHA-256通过，完成标记最后写入；本次共33个网盘文件（含清单和标记）、14,464,519字节。
+
+用户没有精确位移仪器，本次按轮侧口径正常分析归档，`independent_body_velocity_verified=false`保留；不将其作为归档前提，不宣称已取得真实车身最低速度。没有修改Nav2参数，车端与本地源文件保留。
 
 ## 后续归档
 
