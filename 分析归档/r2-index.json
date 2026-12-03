@@ -103,5 +103,37 @@
         "reproduction_verified": true
       }
     }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "20261202-turn-001",
+      "experiment_date_china": "2026-12-02",
+      "category": "turn-calibration",
+      "device": "limo-pro-01",
+      "bucket": "limopro",
+      "prefix": "experiments/limo-pro-01/turn-calibration/20261202-001/",
+      "index_key": "experiments/limo-pro-01/turn-calibration/20261202-001/README.md",
+      "automatic_report_key": "experiments/limo-pro-01/turn-calibration/20261202-001/analyses/sweep-48-trials/复核报告.md",
+      "sessions": 10,
+      "trials": 67,
+      "receipt": {
+        "schema_version": 1,
+        "experiment_id": "20261202-turn-001",
+        "bucket": "limopro",
+        "prefix": "experiments/limo-pro-01/turn-calibration/20261202-001/",
+        "report_key": "experiments/limo-pro-01/turn-calibration/20261202-001/README.md",
+        "uploaded_at_china": "2026-12-03T14:07:09.583729+08:00",
+        "objects": 45,
+        "bytes": 96951929,
+        "verified": true,
+        "verification": "full SHA-256 readback of every object",
+        "manifest_sha256": "5caedbe1deda88cae4cc5ff02bdbec6bbf8a037402462df19c2013b838366186",
+        "complete_sha256": "a657b25c98e37985a27b6b10aff1f1f033fc54c236541ac013dff592165e19f0",
+        "source_sessions": 10,
+        "source_trials": 67,
+        "duration_seconds": 278.719,
+        "original_robot_files_deleted": false
+      }
+    }
   ]
 }
